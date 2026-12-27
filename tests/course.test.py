@@ -24,7 +24,7 @@ for i, path in enumerate(files, 1):
         assert len(group['items']) == 3 and len(group['cases']) >= 4
         for pos, item in enumerate(group['items']):
             total += 1
-            assert item['hint'] and item['prompt'] and item['time']
+            assert item['hint'] and item['prompt'] and item['time'] and item['space']
             assert len(item['answers']) == len(group['cases'])
             if i <= 6 and pos < 2:
                 assert ('____' in item['starter']) == (pos == 0)

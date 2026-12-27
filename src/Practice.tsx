@@ -27,6 +27,31 @@ function examples(q: Lesson) {
     </div>
   ));
 }
+function Costs({ q }: { q: Lesson }) {
+  const size =
+    q.stage === 14
+      ? "For trees, n counts array positions and h is tree height. For graphs, V counts vertices and E counts edges."
+      : q.concept === "Frequency signatures"
+        ? "n counts words and k is the longest word length."
+        : q.concept === "Coin totals"
+          ? "n counts coin types and m is the target amount."
+          : "n is the input size or numeric bound. For two inputs, m is the second size. k denotes the window or distinct-value limit.";
+  return (
+    <details className="costs">
+      <summary>
+        Time O({q.time}) · Space O({q.space})
+      </summary>
+      <p>
+        Time estimates how the work grows. Space counts extra storage, including
+        newly built results. {size}
+      </p>
+      <p>
+        These estimates treat arithmetic and average dictionary lookups as
+        constant cost.
+      </p>
+    </details>
+  );
+}
 function Walkthrough({ q }: { q: Lesson }) {
   const [data, show] = useState<Result>();
   const [busy, working] = useState(false);
@@ -177,7 +202,10 @@ export default function Practice({
           r.results.length === q.cases.length && r.results.every((x) => x.ok);
         set((prev) => {
           const updated = submit(prev, q, dayKey(), code, ok);
-          if (ok) delete updated.drafts[id];
+          if (ok) {
+            updated.drafts = { ...prev.drafts };
+            delete updated.drafts[id];
+          }
           return updated;
         });
       }
@@ -214,6 +242,7 @@ export default function Practice({
             {q.mode} · {info.done.has(q.id) ? 20 : q.xp} XP · {q.minutes} min
           </small>
           <p>{q.prompt}</p>
+          {q.context && <p>{q.context}</p>}
           {q.mode === "Fill the gap" && (
             <p>
               Replace <code>____</code> with the missing Python.
@@ -294,7 +323,7 @@ export default function Practice({
             <>
               <pre>{q.source}</pre>
               <p>{q.hint}</p>
-              <p>Time O({q.time})</p>
+              <Costs q={q} />
               <Walkthrough q={q} />
               <p>
                 Try again from memory. A related question will come back

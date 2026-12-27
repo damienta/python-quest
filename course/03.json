@@ -23,6 +23,7 @@
           "source": "def solve(s):\n    return s[:1]",
           "hint": "A slice tolerates missing positions.",
           "time": "1",
+          "space": "1",
           "answers": ["b", "", "a", "a", "a", "a", "r"],
           "starter": "def solve(s):\n    return s[:____]"
         },
@@ -32,6 +33,7 @@
           "source": "def solve(s):\n    return s[-2:]",
           "hint": "Start two places from the end.",
           "time": "1",
+          "space": "1",
           "answers": ["na", "", "a", "ba", "bc", "aa", "ar"],
           "starter": "def solve(s):\n    print(s[-2:])"
         },
@@ -41,6 +43,7 @@
           "source": "def solve(s):\n    return s[1:] + s[:1]",
           "hint": "Join the tail and the one-character prefix.",
           "time": "n",
+          "space": "n",
           "answers": ["ananab", "", "a", "bbaa", "bca", "aaaa", "acecarr"]
         }
       ]
@@ -58,6 +61,7 @@
           "source": "def solve(s):\n    return s.lower()",
           "hint": "Call lower on the string.",
           "time": "n",
+          "space": "n",
           "answers": ["ada", "hello", "ab", "", "12 3"],
           "starter": "def solve(s):\n    return s.____()"
         },
@@ -67,6 +71,7 @@
           "source": "def solve(s):\n    return s.upper()",
           "hint": "Call upper on the string.",
           "time": "n",
+          "space": "n",
           "answers": ["ADA", "HELLO", "AB", "", "12 3"],
           "starter": "def solve(s):\n    return s.lower()"
         },
@@ -76,6 +81,7 @@
           "source": "def solve(s):\n    return s.swapcase()",
           "hint": "swapcase handles both directions at once.",
           "time": "n",
+          "space": "n",
           "answers": ["aDA", "hello", "Ab", "", "12 3"]
         }
       ]
@@ -93,6 +99,7 @@
           "source": "def solve(s):\n    return s.strip()",
           "hint": "Leave inner spaces untouched.",
           "time": "n",
+          "space": "n",
           "answers": ["Red fox", "", "a  b", "moon sun sky", "Solo"],
           "starter": "def solve(s):\n    return s.____()"
         },
@@ -102,6 +109,7 @@
           "source": "def solve(s):\n    return s.split()",
           "hint": "Omit the separator to skip empty tokens.",
           "time": "n",
+          "space": "n",
           "answers": [
             ["Red", "fox"],
             [],
@@ -117,6 +125,7 @@
           "source": "def solve(s):\n    return len(s.split())",
           "hint": "Measure the resulting list.",
           "time": "n",
+          "space": "n",
           "answers": [2, 0, 2, 3, 1]
         }
       ]
@@ -134,6 +143,7 @@
           "source": "def solve(s):\n    return \"\".join(s.split())",
           "hint": "Join the words with an empty separator.",
           "time": "n",
+          "space": "n",
           "answers": ["Redfox", "", "ab", "moonsunsky", "Solo"],
           "starter": "def solve(s):\n    return \"\".____(s.split())"
         },
@@ -143,6 +153,7 @@
           "source": "def solve(s):\n    return \" \".join(s.split())",
           "hint": "Split first to discard extra spaces.",
           "time": "n",
+          "space": "n",
           "answers": ["Red fox", "", "a b", "moon sun sky", "Solo"],
           "starter": "def solve(s):\n    return \" \".join(s.split(\" \"))"
         },
@@ -152,6 +163,7 @@
           "source": "def solve(s):\n    return \" \".join(s.split()[::-1])",
           "hint": "Reverse the word list before joining it.",
           "time": "n",
+          "space": "n",
           "answers": ["fox Red", "", "b a", "sky sun moon", "Solo"]
         }
       ]
@@ -177,6 +189,7 @@
           "source": "def solve(s):\n    return s.startswith(\"a\")",
           "hint": "Use a prefix test.",
           "time": "1",
+          "space": "1",
           "answers": [false, false, true, true, true, true, false],
           "starter": "def solve(s):\n    return s.____(\"a\")"
         },
@@ -186,6 +199,7 @@
           "source": "def solve(s):\n    return s.endswith(\"a\")",
           "hint": "Use a suffix test.",
           "time": "1",
+          "space": "1",
           "answers": [true, false, true, true, false, true, false],
           "starter": "def solve(s):\n    return s.startswith(\"a\")"
         },
@@ -195,6 +209,7 @@
           "source": "def solve(s):\n    return bool(s) and s[0] == s[-1]",
           "hint": "Short-circuit on empty input before indexing.",
           "time": "1",
+          "space": "1",
           "answers": [false, false, true, true, false, true, true]
         }
       ]
@@ -220,6 +235,7 @@
           "source": "def solve(s):\n    return s.find(\"a\")",
           "hint": "find handles a missing character.",
           "time": "n",
+          "space": "1",
           "answers": [1, -1, 0, 0, 0, 0, 1],
           "starter": "def solve(s):\n    return s.____(\"a\")"
         },
@@ -229,6 +245,7 @@
           "source": "def solve(s):\n    return s.replace(\"a\", \"x\")",
           "hint": "Supply old and new characters.",
           "time": "n",
+          "space": "n",
           "answers": ["bxnxnx", "", "x", "xbbx", "xbc", "xxxx", "rxcecxr"],
           "starter": "def solve(s):\n    print(s.replace(\"a\", \"x\"))"
         },
@@ -238,6 +255,7 @@
           "source": "def solve(s):\n    return s.replace(\"a\", \"\", 1)",
           "hint": "The optional third argument limits replacements.",
           "time": "n",
+          "space": "n",
           "answers": ["bnana", "", "", "bba", "bc", "aaa", "rcecar"]
         }
       ]
@@ -255,6 +273,7 @@
           "source": "def solve(s):\n    return s.isdigit()",
           "hint": "Call isdigit on the full string.",
           "time": "n",
+          "space": "1",
           "answers": [false, true, false, false, false],
           "starter": "def solve(s):\n    return s.____()"
         },
@@ -264,6 +283,7 @@
           "source": "def solve(s):\n    total = 0\n    for c in s:\n        if c.isdigit():\n            total += 1\n    return total",
           "hint": "Increment the count once per digit.",
           "time": "n",
+          "space": "1",
           "answers": [2, 2, 0, 0, 1],
           "starter": "def solve(s):\n    total = 0\n    for c in s:\n        if c.isdigit():\n            total += 1\n    print(total)"
         },
@@ -273,6 +293,7 @@
           "source": "def solve(s):\n    out = []\n    for c in s:\n        if c.isalpha():\n            out.append(c)\n    return \"\".join(out)",
           "hint": "Collect letters before joining to avoid repeated concatenation.",
           "time": "n",
+          "space": "n",
           "answers": ["rd", "", "", "ab", "xY"]
         }
       ]
@@ -295,6 +316,7 @@
           "source": "def solve(name, n):\n    return f\"{name}: {n}\"",
           "hint": "Use one placeholder for each argument.",
           "time": "n",
+          "space": "n",
           "answers": ["Ada: 2", "Jay: 0", ": 12", "Tim: 1"],
           "starter": "def solve(name, n):\n    return ____\"{name}: {n}\""
         },
@@ -304,6 +326,7 @@
           "source": "def solve(name, n):\n    return f\"{name} ({n + 1})\"",
           "hint": "Calculate the next level inside the braces.",
           "time": "n",
+          "space": "n",
           "answers": ["Ada (3)", "Jay (1)", " (13)", "Tim (2)"],
           "starter": "def solve(name, n):\n    return f\"{name} ({n - 1})\""
         },
@@ -313,6 +336,7 @@
           "source": "def solve(name, n):\n    return f\"{name.upper()}-{n:03d}\"",
           "hint": "The format specifier 03d pads a decimal integer.",
           "time": "n",
+          "space": "n",
           "answers": ["ADA-002", "JAY-000", "-012", "TIM-001"]
         }
       ]
@@ -337,6 +361,7 @@
           "source": "def solve(s):\n    return s[::-1]",
           "hint": "Use a slice with a negative step.",
           "time": "n",
+          "space": "n",
           "answers": [
             "!amanaP :lanac a ,nalp a ,nam A",
             "!iH",
@@ -353,6 +378,7 @@
           "source": "def solve(s):\n    s = s.lower()\n    return s == s[::-1]",
           "hint": "Compare the lowercase text with its reverse.",
           "time": "n",
+          "space": "n",
           "answers": [false, false, true, true, false, true],
           "starter": "def solve(s):\n    s = s.lower()\n    return s != s[::-1]"
         },
@@ -362,6 +388,7 @@
           "source": "def solve(s):\n    chars = []\n    for c in s.lower():\n        if c.isalnum():\n            chars.append(c)\n    return chars == chars[::-1]",
           "hint": "Filter with isalnum before comparing the two directions.",
           "time": "n",
+          "space": "n",
           "answers": [true, false, true, true, true, true]
         }
       ]

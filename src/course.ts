@@ -5,9 +5,11 @@ interface Item {
   source: string;
   hint: string;
   time: string;
+  space: string;
   answers: unknown[];
 }
 interface Group {
+  context?: string;
   concept: string;
   params: string;
   cases: unknown[][];

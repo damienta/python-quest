@@ -22,6 +22,7 @@
           "source": "def solve(nums):\n    return len(set(nums))",
           "hint": "Measure the set.",
           "time": "n",
+          "space": "n",
           "answers": [3, 0, 1, 2, 5, 1],
           "starter": "def solve(nums):\n    return ____(set(nums))"
         },
@@ -31,6 +32,7 @@
           "source": "def solve(nums):\n    return len(nums) != len(set(nums))",
           "hint": "Compare sizes.",
           "time": "n",
+          "space": "n",
           "answers": [true, false, false, false, false, true],
           "starter": "def solve(nums):\n    return len(nums) == len(set(nums))"
         },
@@ -40,6 +42,7 @@
           "source": "def solve(nums):\n    return sorted(set(nums))",
           "hint": "Deduplicate before sorting.",
           "time": "n log n",
+          "space": "n",
           "answers": [[-1, 0, 3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]]
         }
       ]
@@ -72,6 +75,7 @@
           "source": "def solve(a, b):\n    return sorted(set(a).intersection(b))",
           "hint": "Keep matches from both sides.",
           "time": "n log n",
+          "space": "n",
           "answers": [[1], [], [], [1, 3], [0]],
           "starter": "def solve(a, b):\n    return ____(set(a).intersection(b))"
         },
@@ -81,6 +85,7 @@
           "source": "def solve(a, b):\n    return sorted(set(a).union(b))",
           "hint": "Merge before sorting.",
           "time": "n log n",
+          "space": "n",
           "answers": [[1, 2, 3], [], [3], [1, 3], [-1, 0, 1]],
           "starter": "def solve(a, b):\n    print(sorted(set(a).union(b)))"
         },
@@ -90,6 +95,7 @@
           "source": "def solve(a, b):\n    return sorted(set(a).difference(b))",
           "hint": "Subtract the right set from the left.",
           "time": "n log n",
+          "space": "n",
           "answers": [[2], [], [3], [], [-1]]
         }
       ]
@@ -122,6 +128,7 @@
           "source": "def solve(a, b):\n    return set(a).issubset(b)",
           "hint": "Check inclusion of a in b.",
           "time": "n",
+          "space": "n",
           "answers": [false, true, false, true, false],
           "starter": "def solve(a, b):\n    return ____(a).issubset(b)"
         },
@@ -131,6 +138,7 @@
           "source": "def solve(a, b):\n    return set(a).isdisjoint(b)",
           "hint": "Test disjointness directly.",
           "time": "n",
+          "space": "n",
           "answers": [false, true, true, false, false],
           "starter": "def solve(a, b):\n    return set(a).issubset(b)"
         },
@@ -140,6 +148,7 @@
           "source": "def solve(a, b):\n    return set(a) == set(b)",
           "hint": "Convert both lists to sets.",
           "time": "n",
+          "space": "n",
           "answers": [false, true, false, true, false]
         }
       ]
@@ -164,6 +173,7 @@
           "source": "def solve(nums, target):\n    s = set(nums)\n    s.add(target)\n    return len(s)",
           "hint": "Adding an existing value changes nothing.",
           "time": "n",
+          "space": "n",
           "answers": [3, 1, 2, 1, 3, 5],
           "starter": "def solve(nums, target):\n    s = ____(nums)\n    s.add(target)\n    return len(s)"
         },
@@ -173,6 +183,7 @@
           "source": "def solve(nums, target):\n    s = set(nums)\n    s.discard(target)\n    return len(s)",
           "hint": "Remove from a set.",
           "time": "n",
+          "space": "n",
           "answers": [2, 0, 1, 0, 2, 4],
           "starter": "def solve(nums, target):\n    s = set(nums)\n    s.add(target)\n    return len(s)"
         },
@@ -182,6 +193,7 @@
           "source": "def solve(nums, target):\n    s = set(nums)\n    if target in s:\n        s.remove(target)\n    else:\n        s.add(target)\n    return sorted(s)",
           "hint": "Branch on membership before modifying the set.",
           "time": "n log n",
+          "space": "n",
           "answers": [[3, 4], [3], [0, 1], [], [-1, 1], [1, 2, 3, 4, 5]]
         }
       ]
@@ -206,6 +218,7 @@
           "source": "def solve(nums):\n    seen = set()\n    for n in nums:\n        if n in seen:\n            return n\n        seen.add(n)\n    return None",
           "hint": "Stop on the earliest repeated visit.",
           "time": "n",
+          "space": "n",
           "answers": [3, null, null, null, null, 5],
           "starter": "def solve(nums):\n    seen = ____()\n    for n in nums:\n        if n in seen:\n            return n\n        seen.add(n)\n    return None"
         },
@@ -215,6 +228,7 @@
           "source": "def solve(nums):\n    seen = set()\n    out = []\n    for n in nums:\n        if n not in seen:\n            out.append(n)\n            seen.add(n)\n    return out",
           "hint": "Append only unseen values.",
           "time": "n",
+          "space": "n",
           "answers": [[3, 0, -1], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]],
           "starter": "def solve(nums):\n    seen = set()\n    out = []\n    for n in nums:\n        if n not in seen:\n            out.add(n)\n            seen.add(n)\n    return out"
         },
@@ -224,6 +238,7 @@
           "source": "def solve(nums):\n    return list(dict.fromkeys(nums[::-1]))[::-1]",
           "hint": "Reverse before and after deduplicating by first appearance.",
           "time": "n",
+          "space": "n",
           "answers": [[0, -1, 3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]]
         }
       ]
@@ -258,6 +273,7 @@
           "source": "def solve(p, q):\n    x, y = p\n    return q[0] - x",
           "hint": "Subtract the starting coordinate.",
           "time": "1",
+          "space": "1",
           "answers": [2, -1, 0, -1],
           "starter": "def solve(p, q):\n    x, y = p\n    return ____[0] - x"
         },
@@ -267,6 +283,7 @@
           "source": "def solve(p, q):\n    x, y = p\n    return [y, x]",
           "hint": "Reverse the unpacked names.",
           "time": "1",
+          "space": "1",
           "answers": [
             [2, 1],
             [0, 0],
@@ -281,6 +298,7 @@
           "source": "def solve(p, q):\n    x, y = p\n    a, b = q\n    return abs(x-a) + abs(y-b)",
           "hint": "Add the two absolute differences.",
           "time": "1",
+          "space": "1",
           "answers": [4, 2, 0, 2]
         }
       ]
@@ -314,6 +332,7 @@
           "source": "def solve(points):\n    return len(set(map(tuple, points)))",
           "hint": "Convert each point to a tuple first.",
           "time": "n",
+          "space": "n",
           "answers": [2, 0, 1, 1],
           "starter": "def solve(points):\n    return ____(set(map(tuple, points)))"
         },
@@ -323,6 +342,7 @@
           "source": "def solve(points):\n    return len({y for x, y in points})",
           "hint": "Collect only y values.",
           "time": "n",
+          "space": "n",
           "answers": [2, 0, 1, 1],
           "starter": "def solve(points):\n    print(len({y for x, y in points}))"
         },
@@ -332,6 +352,7 @@
           "source": "def solve(points):\n    return len({tuple(sorted(p)) for p in points})",
           "hint": "Sort endpoints before converting to a tuple.",
           "time": "n",
+          "space": "n",
           "answers": [1, 0, 1, 1]
         }
       ]
@@ -360,6 +381,7 @@
           "source": "def solve(a, b):\n    return [x+y for x,y in zip(a,b)]",
           "hint": "Add values from each pair.",
           "time": "n",
+          "space": "n",
           "answers": [[6, 6, 9], [], [3], [-1, 3]],
           "starter": "def solve(a, b):\n    return [x____y for x,y in zip(a,b)]"
         },
@@ -369,6 +391,7 @@
           "source": "def solve(a, b):\n    return sum(x == y for x,y in zip(a,b))",
           "hint": "True contributes one to a sum.",
           "time": "n",
+          "space": "n",
           "answers": [0, 0, 0, 0],
           "starter": "def solve(a, b):\n    return sum(x != y for x,y in zip(a,b))"
         },
@@ -378,6 +401,7 @@
           "source": "def solve(a, b):\n    return sum(x*y for x,y in zip(a,b))",
           "hint": "Multiply before accumulating.",
           "time": "n",
+          "space": "1",
           "answers": [31, 0, 2, 2]
         }
       ]
@@ -395,6 +419,7 @@
           "source": "def solve(nums):\n    return 0 in set(nums)",
           "hint": "Check membership of zero.",
           "time": "n",
+          "space": "n",
           "answers": [true, false, false, true, true],
           "starter": "def solve(nums):\n    return ____ in set(nums)"
         },
@@ -404,6 +429,7 @@
           "source": "def solve(nums):\n    return len(set(nums).intersection([1,2,3]))",
           "hint": "Intersect with the allowed range.",
           "time": "n",
+          "space": "n",
           "answers": [2, 0, 1, 2, 2],
           "starter": "def solve(nums):\n    print(len(set(nums).intersection([1,2,3])))"
         },
@@ -413,6 +439,7 @@
           "source": "def solve(nums):\n    seen = set(nums)\n    i = 0\n    while i in seen:\n        i += 1\n    return i",
           "hint": "Start at zero. Each successful lookup rules out a different number.",
           "time": "n",
+          "space": "n",
           "answers": [2, 0, 0, 3, 1]
         }
       ]

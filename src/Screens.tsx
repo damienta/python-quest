@@ -292,6 +292,11 @@ export function Browse({
           .map((s) => {
             const all = lessons.filter((q) => q.stage === s.stage);
             const boss = all.at(-1)!;
+            const coverage = new Set(
+              all.filter((q) => info.solo.has(q.id)).map((q) => q.skill),
+            ).size;
+            const ready =
+              coverage === s.groups.length && plan.passed.has(s.stage);
             const done = all.filter((q) => info.done.has(q.id)).length;
             const show = all.filter(
               (q) =>
@@ -319,6 +324,21 @@ export function Browse({
                   <ChevronRight size={18} />
                 </summary>
                 <div className="inside">
+                  {roadmap &&
+                    s.stage >= 7 &&
+                    (ready ? (
+                      <p className="green">
+                        You’ve solved every topic and the boss independently.
+                        Try an unfamiliar LeetCode problem on{" "}
+                        {s.name.toLowerCase()}.
+                      </p>
+                    ) : (
+                      <p>
+                        {coverage} / {s.groups.length} topics solved
+                        independently. Try one question per topic and the boss
+                        without hints to check your readiness for LeetCode.
+                      </p>
+                    ))}
                   {roadmap && (
                     <a href={"#" + boss.id} className="link">
                       <Flag size={16} /> Take stage assessment{" "}
