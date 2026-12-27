@@ -60,7 +60,7 @@ export default function Editor({
       overviewRulerLanes: 0,
       stickyScroll: { enabled: false },
       contextmenu: false,
-      tabFocusMode: true,
+      tabFocusMode: false,
     });
     instance.current = editor;
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () =>

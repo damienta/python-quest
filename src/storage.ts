@@ -46,7 +46,9 @@ export function parseBackup(raw: string): Profile {
         typeof a.code === "string" &&
         Number.isSafeInteger(a.xp) &&
         a.xp >= 0 &&
-        [a.passed, a.assisted, a.review].every((x) => typeof x === "boolean"),
+        [a.passed, a.assisted, a.review, a.milestone].every(
+          (x) => typeof x === "boolean",
+        ),
     ) ||
     !data.skills ||
     Array.isArray(data.skills) ||

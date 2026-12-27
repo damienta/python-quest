@@ -30,7 +30,7 @@ const pretty = (day: string) =>
 function achievements({ p, info }: Props) {
   const stagesWon = lessons.filter((q) => q.boss && info.solo.has(q.id)).length;
   return [
-    ["First steps", info.done.size, 1, "exercises completed"],
+    ["First steps", info.done.size, 1, "exercise completed"],
     [
       "List Explorer",
       lessons.filter((q) => q.stage === 2 && info.done.has(q.id)).length,
@@ -138,14 +138,16 @@ function status(d: string, { day, info, p }: Props) {
 export function Today(props: Props) {
   const { p, day, plan } = props;
   const q = plan.queue[0] ?? lessons[0];
-  const complete = plan.completed.length >= p.goal;
+  const complete = props.info.days[day] >= p.goal;
   const week = shift(day, -monday(date(day)));
   const badges = achievements(props);
   const badge = badges.find(([, n, t]) => n < t) ?? badges.at(-1)!;
-  const list = [
+  const session = [
     ...plan.completed.map((id) => byId.get(id)!),
     ...plan.queue,
   ].slice(0, p.goal);
+  const big = session.findIndex((item) => item.stage > 6 || item.boss);
+  const list = big < 0 ? session : session.slice(0, big + 1);
   return (
     <div className="panel home">
       <div className="hero">
@@ -163,7 +165,7 @@ export function Today(props: Props) {
             <div className="meta">
               <Clock size={16} />
               {q.minutes} min <i /> <Gem size={16} />
-              {q.xp} XP
+              {props.info.done.has(q.id) ? 20 : q.xp} XP
             </div>
           )}
           <a className="primary" href={"#" + q.id}>
@@ -181,7 +183,7 @@ export function Today(props: Props) {
           <div className="split">
             <h2>Today’s session</h2>
             <small>
-              {Math.min(plan.completed.length, p.goal)} / {p.goal}
+              {Math.min(plan.completed.length, list.length)} / {list.length}
             </small>
           </div>
           {list.map((item) => (
@@ -500,7 +502,8 @@ export function Progress(props: Props) {
               {info.streak} day streak · Best {info.longest}
             </h3>
             <small>
-              Pass {p.goal} different exercises each day for a 50 XP bonus.
+              Pass {p.goal} different drills, one boss or one interview
+              challenge for a 50 XP daily bonus.
             </small>
           </div>
         </section>

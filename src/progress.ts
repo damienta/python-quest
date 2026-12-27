@@ -7,6 +7,7 @@ export type Attempt = {
   assisted: boolean;
   xp: number;
   review: boolean;
+  milestone: boolean;
 };
 export type Review = { due: string; id: string; level: number; reason: string };
 export type Profile = {
@@ -45,7 +46,7 @@ export function stats(p: Profile, today: string) {
       done.add(a.id);
       if (!a.assisted) solo.add(a.id);
     }
-    if (a.xp) days[a.day] = (days[a.day] ?? 0) + 1;
+    if (a.xp) days[a.day] = (days[a.day] ?? 0) + (a.milestone ? p.goal : 1);
   }
   let streak = 0,
     longest = 0,
@@ -92,16 +93,32 @@ export function submit(
   const solved = prior.some((a) => a.passed);
   const today = wins(p, day);
   const duplicate = today.some((a) => a.id === q.id);
-  const assisted = p.help.includes(q.id);
+  const assisted =
+    p.help.includes(q.id) || prior.some((a) => a.assisted && a.day === day);
+  const milestone = q.stage > 6 || q.boss === true;
   const previous = p.skills[q.skill];
   const review = !!previous && previous.due <= day;
   const failed = prior.some((a) => a.day === day && !a.passed);
   let xp = 0;
   if (passed && !duplicate) {
     xp = solved ? 20 : q.xp + (!assisted && !prior.length ? 15 : 0);
-    if (today.length + 1 === p.goal) xp += 50;
+    if (
+      today.length < p.goal &&
+      !today.some((a) => a.milestone) &&
+      (milestone || today.length + 1 === p.goal)
+    )
+      xp += 50;
   }
-  const record = { day, id: q.id, code, passed, assisted, xp, review };
+  const record = {
+    day,
+    id: q.id,
+    code,
+    passed,
+    assisted,
+    xp,
+    review,
+    milestone,
+  };
   let next = previous;
   if (!passed) {
     next = { id: q.id, due: day, reason: "Try again", level: 0 };
@@ -138,7 +155,12 @@ export function schedule(p: Profile, all: Lesson[], day: string) {
   const passed = new Set(
     all.filter((q) => q.boss && solo.has(q.id)).map((q) => q.stage),
   );
-  const completed = wins(p, day).map((w) => w.id);
+  const todaysWins = wins(p, day);
+  const completed = todaysWins.map((w) => w.id);
+  const reviewSlots = Math.max(
+    0,
+    2 - todaysWins.filter((w) => w.review).length,
+  );
   const reviews = Object.entries(p.skills)
     .sort(([, a], [, b]) => a.due.localeCompare(b.due) || a.level - b.level)
     .map(([skill, r]) => {
@@ -153,7 +175,7 @@ export function schedule(p: Profile, all: Lesson[], day: string) {
   const due = reviews.filter((r) => r.due <= day).map((r) => r.q);
   const fresh = all.filter((q) => !done.has(q.id) && !passed.has(q.stage));
   const ordered = [
-    ...due.slice(0, 2),
+    ...due.slice(0, reviewSlots),
     ...fresh,
     ...due,
     ...reviews.map((r) => r.q),

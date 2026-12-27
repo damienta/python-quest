@@ -32,6 +32,13 @@ test("assistance persists across attempts, then selects another problem in the s
   p = pass(p, q, shift(today, 2));
   assert.equal(p.skills.loops.due, shift(today, 5));
 });
+test("a long interview challenge completes the daily goal exactly once", () => {
+  const challenge = { ...q, stage: 7, xp: 25 };
+  const p = pass(blank(), challenge);
+  assert.equal(stats(p, today).streak, 1);
+  assert.equal(stats(p, today).xp, 90);
+  assert.equal(stats(pass(p, { ...challenge, id: "4" }), today).xp, 130);
+});
 test("only an independent assessment skips a stage", () => {
   const boss = { ...other, boss: true };
   const next = { ...q, id: "3", stage: 2, skill: "arrays" };

@@ -140,6 +140,7 @@ export default function Practice({
   q,
   p,
   plan,
+  info,
   set,
   day,
 }: Props & { q?: Lesson }) {
@@ -210,7 +211,7 @@ export default function Practice({
           </a>
           <h1>{q.title}</h1>
           <small className="green">
-            {q.mode} · {q.xp} XP · {q.minutes} min
+            {q.mode} · {info.done.has(q.id) ? 20 : q.xp} XP · {q.minutes} min
           </small>
           <p>{q.prompt}</p>
           {q.mode === "Fill the gap" && (
@@ -399,9 +400,7 @@ export default function Practice({
                     : q?.boss
                       ? "· Stage passed"
                       : "· Independent"}
-                  {plan.completed.length === p.goal
-                    ? " · Daily goal reached"
-                    : ""}
+                  {info.days[day] >= p.goal ? " · Daily goal reached" : ""}
                 </div>
               )}
               {q ? (
