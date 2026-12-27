@@ -9,6 +9,10 @@ def run(code, args):
     scope = {}
     with contextlib.redirect_stdout(io.StringIO()):
         exec(code, scope)
+        if stage['stage'] == 13:
+            exec(Path('course/nodes.py').read_text(), scope)
+            result = scope['solve'](scope['chain'](args[0]))
+            return scope['values_of'](result) if group['returnsChain'] else result
         return scope['solve'](*deepcopy(args))
 
 files = sorted(Path('course').glob('*.json'))

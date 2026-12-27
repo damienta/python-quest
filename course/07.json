@@ -1,0 +1,172 @@
+{
+  "stage": 7,
+  "name": "Arrays & hashing",
+  "groups": [
+    {
+      "concept": "Complement lookup",
+      "params": "nums, target",
+      "cases": [
+        [[2, 3, 2, 4], 2],
+        [[], 3],
+        [[1], 0],
+        [[4, 4], 4],
+        [[-1, 1, 0], 0],
+        [[2, 1, 3, 4], 5]
+      ],
+      "tip": "For a desired sum, look for target minus the current value among earlier values.",
+      "java": "A dict can hold indices just like a HashMap.",
+      "items": [
+        {
+          "title": "Pair exists",
+          "prompt": "Can two different positions sum to target?",
+          "source": "def solve(nums, target):\n    seen = set()\n    for n in nums:\n        if target-n in seen:\n            return True\n        seen.add(n)\n    return False",
+          "hint": "Check before adding to avoid using a value twice.",
+          "time": "n",
+          "answers": [false, false, false, false, true, true]
+        },
+        {
+          "title": "Pair indices",
+          "prompt": "Return [i,j] with i < j summing to target. Prefer earliest j then earliest i. Return [] if missing.",
+          "source": "def solve(nums, target):\n    seen = {}\n    for j,n in enumerate(nums):\n        if target-n in seen:\n            return [seen[target-n],j]\n        seen.setdefault(n,j)\n    return []",
+          "hint": "Store only the first position of each value.",
+          "time": "n",
+          "answers": [[], [], [], [], [0, 1], [0, 2]]
+        },
+        {
+          "title": "Count pairs",
+          "prompt": "Count index pairs i < j whose values sum to target.",
+          "source": "def solve(nums, target):\n    counts = {}\n    total = 0\n    for x in nums:\n        total += counts.get(target-x,0)\n        counts[x] = counts.get(x,0)+1\n    return total",
+          "hint": "Add the number of earlier complements instead of stopping.",
+          "time": "n",
+          "answers": [0, 0, 0, 0, 1, 2]
+        }
+      ]
+    },
+    {
+      "concept": "Frequency signatures",
+      "params": "words",
+      "cases": [
+        [["eat", "tea", "tan", "ate", "bat"]],
+        [[]],
+        [["a", "a"]],
+        [["abc", "bca", "bac", "cba", "b"]]
+      ],
+      "tip": "Sorted characters form a canonical signature for anagrams. Let k be maximum word length.",
+      "java": "Tuple or string keys support value equality.",
+      "items": [
+        {
+          "title": "Signature list",
+          "prompt": "Return each word with its letters alphabetised.",
+          "source": "def solve(words):\n    return [\"\".join(sorted(w)) for w in words]",
+          "hint": "Sort inside each word.",
+          "time": "n k log k",
+          "answers": [
+            ["aet", "aet", "ant", "aet", "abt"],
+            [],
+            ["a", "a"],
+            ["abc", "abc", "abc", "abc", "b"]
+          ]
+        },
+        {
+          "title": "Anagram families",
+          "prompt": "Count distinct groups of anagrams.",
+          "source": "def solve(words):\n    return len({tuple(sorted(w)) for w in words})",
+          "hint": "Use one hashable key per ordering.",
+          "time": "n k log k",
+          "answers": [3, 0, 1, 2]
+        },
+        {
+          "title": "Group anagrams",
+          "prompt": "Group anagrams. Preserve first group appearance and original order within each group.",
+          "source": "def solve(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(tuple(sorted(w)),[]).append(w)\n    return list(groups.values())",
+          "hint": "Dictionary insertion order preserves the order of groups.",
+          "time": "n k log k",
+          "answers": [
+            [["eat", "tea", "ate"], ["tan"], ["bat"]],
+            [],
+            [["a", "a"]],
+            [["abc", "bca", "bac", "cba"], ["b"]]
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Prefix maps",
+      "params": "nums, target",
+      "cases": [
+        [[1, 2, 1, 2], 3],
+        [[], 0],
+        [[0, 0], 0],
+        [[1, -1, 2, -2], 0],
+        [[-1, 4], 3]
+      ],
+      "tip": "A segment sum is the difference between two prefix totals.",
+      "java": "Seed the empty prefix before processing index zero.",
+      "items": [
+        {
+          "title": "Prefix matches",
+          "prompt": "Count nonempty prefixes summing to target.",
+          "source": "def solve(nums, target):\n    s = count = 0\n    for x in nums:\n        s += x\n        count += s == target\n    return count",
+          "hint": "Compare the running total to the target at every step.",
+          "time": "n",
+          "answers": [1, 0, 2, 2, 1]
+        },
+        {
+          "title": "Target segments",
+          "prompt": "Count nonempty contiguous subarrays summing to target.",
+          "source": "def solve(nums, target):\n    freq = {0:1}\n    s = count = 0\n    for x in nums:\n        s += x\n        count += freq.get(s-target,0)\n        freq[s] = freq.get(s,0)+1\n    return count",
+          "hint": "Count earlier prefixes equal to total minus target.",
+          "time": "n",
+          "answers": [3, 0, 3, 3, 1]
+        },
+        {
+          "title": "Longest target sum",
+          "prompt": "Find the maximum length of a contiguous subarray with sum target, or zero.",
+          "source": "def solve(nums, target):\n    first = {0:-1}\n    s = best = 0\n    for i,x in enumerate(nums):\n        s += x\n        if s-target in first:\n            best = max(best,i-first[s-target])\n        first.setdefault(s,i)\n    return best",
+          "hint": "Keep the earliest index per prefix for maximum distance.",
+          "time": "n",
+          "answers": [2, 0, 2, 4, 2]
+        }
+      ]
+    },
+    {
+      "concept": "Consecutive runs",
+      "params": "nums",
+      "cases": [
+        [[100, 4, 200, 1, 3, 2]],
+        [[]],
+        [[1, 1]],
+        [[0, -1, 3, 4]],
+        [[7, 9, 10, 11, 15]]
+      ],
+      "tip": "A run starts at a number whose predecessor is absent. Ignore duplicates.",
+      "java": "HashSet membership avoids repeated list scans.",
+      "items": [
+        {
+          "title": "Run starts",
+          "prompt": "List starts of consecutive integer runs in ascending order.",
+          "source": "def solve(nums):\n    s = set(nums)\n    return sorted(n for n in s if n-1 not in s)",
+          "hint": "Check for the missing predecessor.",
+          "time": "n log n",
+          "answers": [[1, 100, 200], [], [1], [-1, 3], [7, 9, 15]]
+        },
+        {
+          "title": "Run count",
+          "prompt": "Count distinct consecutive integer runs without sorting.",
+          "source": "def solve(nums):\n    s = set(nums)\n    return sum(n-1 not in s for n in s)",
+          "hint": "Each start contributes exactly one run.",
+          "time": "n",
+          "answers": [3, 0, 1, 2, 3]
+        },
+        {
+          "title": "Longest consecutive",
+          "prompt": "Return the largest number of distinct consecutive integers present, in any order.",
+          "source": "def solve(nums):\n    s = set(nums)\n    best = 0\n    for n in s:\n        if n-1 not in s:\n            end = n\n            while end in s:\n                end += 1\n            best = max(best,end-n)\n    return best",
+          "hint": "Walk forward only from starts. Each value is visited at most once in these walks.",
+          "time": "n",
+          "answers": [4, 0, 1, 2, 3]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "stage": 8,
+  "name": "Two pointers",
+  "groups": [
+    {
+      "concept": "Opposite ends",
+      "params": "s",
+      "cases": [
+        ["banana"],
+        [""],
+        ["a"],
+        ["abba"],
+        ["abc"],
+        ["aaaa"],
+        ["racecar"]
+      ],
+      "tip": "Move one index inward from each end.",
+      "java": "Use left < right to avoid checking a centre twice.",
+      "items": [
+        {
+          "title": "Mirror differences",
+          "prompt": "Count unequal mirrored character pairs.",
+          "source": "def solve(s):\n    return sum(s[i] != s[-1-i] for i in range(len(s)//2))",
+          "hint": "Inspect half the indices.",
+          "time": "n",
+          "answers": [3, 0, 0, 0, 1, 0, 0]
+        },
+        {
+          "title": "First mismatch",
+          "prompt": "Return the first mismatching mirrored pair of indices, or [].",
+          "source": "def solve(s):\n    l,r = 0,len(s)-1\n    while l < r:\n        if s[l]!=s[r]:\n            return [l,r]\n        l += 1\n        r -= 1\n    return []",
+          "hint": "Stop when the first mismatch appears.",
+          "time": "n",
+          "answers": [[0, 5], [], [], [], [0, 2], [], []]
+        },
+        {
+          "title": "One deletion",
+          "prompt": "Can the string become a palindrome by removing at most one character?",
+          "source": "def solve(s):\n    l,r = 0,len(s)-1\n    while l < r and s[l]==s[r]:\n        l += 1\n        r -= 1\n    a,b = s[l+1:r+1],s[l:r]\n    return a==a[::-1] or b==b[::-1]",
+          "hint": "At the first mismatch only the two endpoints are candidates for deletion.",
+          "time": "n",
+          "answers": [true, true, true, true, false, true, true]
+        }
+      ]
+    },
+    {
+      "concept": "Sorted pairs",
+      "params": "nums, target",
+      "cases": [
+        [[1, 2, 3, 6], 5],
+        [[], 2],
+        [[2, 2], 4],
+        [[1, 1, 4], 2],
+        [[-5, -1, 0, 3, 4], 3],
+        [[1], 2]
+      ],
+      "tip": "In a sorted list, moving the left pointer right increases the sum.",
+      "java": "Both pointers move at most n times combined.",
+      "items": [
+        {
+          "title": "Pair target",
+          "prompt": "Given sorted nums, can two distinct positions sum to target?",
+          "source": "def solve(nums, target):\n    l,r = 0,len(nums)-1\n    while l<r:\n        s=nums[l]+nums[r]\n        if s==target: return True\n        if s<target: l+=1\n        else: r-=1\n    return False",
+          "hint": "Eliminate one impossible endpoint at a time.",
+          "time": "n",
+          "answers": [true, false, true, true, true, false]
+        },
+        {
+          "title": "Smaller sums",
+          "prompt": "Count pairs i < j with sum less than target in sorted nums.",
+          "source": "def solve(nums, target):\n    l,r,count=0,len(nums)-1,0\n    while l<r:\n        if nums[l]+nums[r]<target:\n            count+=r-l\n            l+=1\n        else: r-=1\n    return count",
+          "hint": "When the largest partner fits, every smaller partner also fits.",
+          "time": "n",
+          "answers": [2, 0, 0, 0, 6, 0]
+        },
+        {
+          "title": "Closest distance",
+          "prompt": "For sorted nums return the smallest absolute gap between target and any distinct-index pair sum. Return -1 if impossible.",
+          "source": "def solve(nums, target):\n    l,r=0,len(nums)-1\n    best=None\n    while l<r:\n        diff=nums[l]+nums[r]-target\n        best=abs(diff) if best is None else min(best,abs(diff))\n        if diff<0: l+=1\n        else: r-=1\n    return -1 if best is None else best",
+          "hint": "Record the best absolute difference before moving toward the target.",
+          "time": "n",
+          "answers": [0, -1, 0, 0, 0, -1]
+        }
+      ]
+    },
+    {
+      "concept": "Write pointer",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "Write accepted elements at a slower index as you read forward.",
+      "java": "A prefix of the input can double as an output buffer.",
+      "items": [
+        {
+          "title": "Move zeros",
+          "prompt": "Move zeros to the end preserving the order of other values.",
+          "source": "def solve(nums):\n    w=0\n    for i,x in enumerate(nums):\n        if x:\n            nums[i],nums[w]=nums[w],nums[i]\n            w+=1\n    return nums",
+          "hint": "Swap each nonzero into the next free prefix position.",
+          "time": "n",
+          "answers": [
+            [3, -1, 3, 0],
+            [],
+            [0],
+            [-2, 4],
+            [1, 2, 3, 4, 5],
+            [5, 5, 5]
+          ]
+        },
+        {
+          "title": "Compress runs",
+          "prompt": "Keep just one value per adjacent run.",
+          "source": "def solve(nums):\n    w=0\n    for x in nums:\n        if not w or nums[w-1]!=x:\n            nums[w]=x\n            w+=1\n    return nums[:w]",
+          "hint": "Compare against the last retained value.",
+          "time": "n",
+          "answers": [[3, 0, -1, 3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]]
+        },
+        {
+          "title": "At most two",
+          "prompt": "Given unsorted nums, sort them and retain at most two occurrences per number.",
+          "source": "def solve(nums):\n    nums.sort()\n    w=0\n    for x in nums:\n        if w<2 or nums[w-2]!=x:\n            nums[w]=x\n            w+=1\n    return nums[:w]",
+          "hint": "After sorting compare against the second-last accepted item.",
+          "time": "n log n",
+          "answers": [[-1, 0, 3, 3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5, 5]]
+        }
+      ]
+    },
+    {
+      "concept": "Heights",
+      "params": "h",
+      "cases": [
+        [[1, 8, 6, 2, 5, 4, 8, 3, 7]],
+        [[]],
+        [[3]],
+        [[4, 1, 2, 4]],
+        [[2, 0, 2]]
+      ],
+      "tip": "Boundary heights constrain the water held between them.",
+      "java": "A loop can advance the lower side safely.",
+      "items": [
+        {
+          "title": "Outer area",
+          "prompt": "Return the container area at both endpoints, width times lower height. Fewer than two bars gives zero.",
+          "source": "def solve(h):\n    return (len(h)-1)*min(h[0],h[-1]) if h else 0",
+          "hint": "The width is the index difference.",
+          "time": "1",
+          "answers": [8, 0, 0, 12, 4]
+        },
+        {
+          "title": "Largest container",
+          "prompt": "Return maximum area between any two bars, or zero.",
+          "source": "def solve(h):\n    l,r,best=0,len(h)-1,0\n    while l<r:\n        best=max(best,(r-l)*min(h[l],h[r]))\n        if h[l]<h[r]: l+=1\n        else: r-=1\n    return best",
+          "hint": "Moving the taller bar cannot improve a container limited by the shorter one.",
+          "time": "n",
+          "answers": [49, 0, 0, 12, 4]
+        },
+        {
+          "title": "Rain on roofs",
+          "prompt": "Return total water trapped after rain between unit-width bars.",
+          "source": "def solve(h):\n    l,r=0,len(h)-1\n    a=b=total=0\n    while l<=r:\n        if a<=b:\n            a=max(a,h[l])\n            total+=a-h[l]\n            l+=1\n        else:\n            b=max(b,h[r])\n            total+=b-h[r]\n            r-=1\n    return total",
+          "hint": "Track the highest boundary seen from each end and fill the side with lower known boundary.",
+          "time": "n",
+          "answers": [19, 0, 0, 5, 2]
+        }
+      ]
+    }
+  ]
+}

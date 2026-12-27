@@ -1,0 +1,157 @@
+{
+  "stage": 9,
+  "name": "Sliding windows",
+  "groups": [
+    {
+      "concept": "Fixed windows",
+      "params": "nums, k",
+      "cases": [
+        [[3, 1, 4, 1, 5], 2],
+        [[2, 2], 2],
+        [[-4, -2, -5], 1],
+        [[1, 2, 3, 4], 3],
+        [[0], 1]
+      ],
+      "tip": "A window of size k gains one value and loses one as it moves. Assume 1 <= k <= len(nums).",
+      "java": "Track two indices or derive the left edge from the right.",
+      "items": [
+        {
+          "title": "First window",
+          "prompt": "Return the sum of the first k elements.",
+          "source": "def solve(nums, k):\n    return sum(nums[:k])",
+          "hint": "Sum the initial slice.",
+          "time": "k",
+          "answers": [4, 4, -4, 6, 0]
+        },
+        {
+          "title": "All windows",
+          "prompt": "Return sums of every length k contiguous window in order.",
+          "source": "def solve(nums, k):\n    s=sum(nums[:k])\n    out=[s]\n    for i in range(k,len(nums)):\n        s+=nums[i]-nums[i-k]\n        out.append(s)\n    return out",
+          "hint": "Subtract the outgoing element before recording each new sum.",
+          "time": "n",
+          "answers": [[4, 5, 5, 6], [4], [-4, -2, -5], [6, 9], [0]]
+        },
+        {
+          "title": "Best sum",
+          "prompt": "Return the maximum sum of exactly k consecutive values.",
+          "source": "def solve(nums, k):\n    s=best=sum(nums[:k])\n    for i in range(k,len(nums)):\n        s+=nums[i]-nums[i-k]\n        best=max(best,s)\n    return best",
+          "hint": "Initialise from the actual first window so negative inputs work.",
+          "time": "n",
+          "answers": [6, 4, -2, 9, 0]
+        }
+      ]
+    },
+    {
+      "concept": "Unique windows",
+      "params": "s",
+      "cases": [["abca"], [""], ["aaaa"], ["abcabcbb"], ["abccdef"]],
+      "tip": "Keep only a substring whose characters do not repeat.",
+      "java": "Use a set or map to represent current membership.",
+      "items": [
+        {
+          "title": "Unique prefix",
+          "prompt": "Return the longest prefix length with no repeated character.",
+          "source": "def solve(s):\n    seen=set()\n    for c in s:\n        if c in seen: break\n        seen.add(c)\n    return len(seen)",
+          "hint": "Stop on the first duplicate.",
+          "time": "n",
+          "answers": [3, 0, 1, 3, 3]
+        },
+        {
+          "title": "Longest unique",
+          "prompt": "Find the length of the longest substring without repeats.",
+          "source": "def solve(s):\n    last={}\n    l=best=0\n    for r,c in enumerate(s):\n        l=max(l,last.get(c,-1)+1)\n        last[c]=r\n        best=max(best,r-l+1)\n    return best",
+          "hint": "Jump past the last occurrence without moving the left boundary backwards.",
+          "time": "n",
+          "answers": [3, 0, 1, 3, 4]
+        },
+        {
+          "title": "Count unique slices",
+          "prompt": "Count nonempty substring positions whose characters are all distinct.",
+          "source": "def solve(s):\n    last={}\n    total=l=0\n    for r,c in enumerate(s):\n        l=max(l,last.get(c,-1)+1)\n        last[c]=r\n        total+=r-l+1\n    return total",
+          "hint": "Every suffix of a valid window is valid too.",
+          "time": "n",
+          "answers": [9, 0, 4, 18, 16]
+        }
+      ]
+    },
+    {
+      "concept": "Positive sums",
+      "params": "nums, k",
+      "cases": [
+        [[2, 3, 1, 2, 4, 3], 7],
+        [[], 5],
+        [[2, 3], 8],
+        [[5], 1],
+        [[1, 1, 1], 2]
+      ],
+      "tip": "With positive values the sum never increases when the window shrinks. k is positive.",
+      "java": "Advance the left pointer in a while loop.",
+      "items": [
+        {
+          "title": "Longest within budget",
+          "prompt": "For positive nums return the longest contiguous length with sum at most k.",
+          "source": "def solve(nums, k):\n    l=s=best=0\n    for r,x in enumerate(nums):\n        s+=x\n        while s>k:\n            s-=nums[l]\n            l+=1\n        best=max(best,r-l+1)\n    return best",
+          "hint": "Shrink until the budget holds.",
+          "time": "n",
+          "answers": [3, 0, 2, 0, 2]
+        },
+        {
+          "title": "Shortest sufficient",
+          "prompt": "For positive nums return the shortest contiguous length summing to at least k or zero if impossible.",
+          "source": "def solve(nums, k):\n    l=s=0\n    best=len(nums)+1\n    for r,x in enumerate(nums):\n        s+=x\n        while s>=k:\n            best=min(best,r-l+1)\n            s-=nums[l]\n            l+=1\n    return best if best<=len(nums) else 0",
+          "hint": "Record a candidate before each shrink.",
+          "time": "n",
+          "answers": [2, 0, 0, 1, 2]
+        },
+        {
+          "title": "Count affordable",
+          "prompt": "For positive nums count nonempty contiguous windows with sum at most k.",
+          "source": "def solve(nums, k):\n    l=s=total=0\n    for r,x in enumerate(nums):\n        s+=x\n        while s>k:\n            s-=nums[l]\n            l+=1\n        total+=r-l+1\n    return total",
+          "hint": "Sum all valid lengths ending at each right endpoint.",
+          "time": "n",
+          "answers": [14, 0, 3, 0, 5]
+        }
+      ]
+    },
+    {
+      "concept": "Distinct budgets",
+      "params": "s, k",
+      "cases": [
+        ["abac", 2],
+        ["", 1],
+        ["aa", 1],
+        ["abc", 0],
+        ["ababa", 3],
+        ["abcba", 2]
+      ],
+      "tip": "Delete zero-count keys to keep map size equal to the number of distinct letters.",
+      "java": "A helper can be called twice with different budgets.",
+      "items": [
+        {
+          "title": "Prefix budget",
+          "prompt": "Longest prefix length containing at most k distinct letters?",
+          "source": "def solve(s, k):\n    seen=set()\n    for i,c in enumerate(s):\n        seen.add(c)\n        if len(seen)>k: return i\n    return len(s)",
+          "hint": "Stop before including the first excess letter.",
+          "time": "n",
+          "answers": [3, 0, 2, 0, 5, 2]
+        },
+        {
+          "title": "Longest budget",
+          "prompt": "Longest substring length with at most k distinct letters?",
+          "source": "def solve(s, k):\n    d={}\n    l=best=0\n    for r,c in enumerate(s):\n        d[c]=d.get(c,0)+1\n        while len(d)>k:\n            x=s[l]\n            d[x]-=1\n            if not d[x]: del d[x]\n            l+=1\n        best=max(best,r-l+1)\n    return best",
+          "hint": "Shrink while the count of distinct keys exceeds k.",
+          "time": "n",
+          "answers": [3, 0, 2, 0, 5, 3]
+        },
+        {
+          "title": "Exact variety",
+          "prompt": "Count nonempty substrings containing exactly k distinct letters.",
+          "source": "def solve(s, k):\n    def at_most(limit):\n        if limit<0: return 0\n        d={}\n        l=total=0\n        for r,c in enumerate(s):\n            d[c]=d.get(c,0)+1\n            while len(d)>limit:\n                x=s[l]\n                d[x]-=1\n                if not d[x]: del d[x]\n                l+=1\n            total+=r-l+1\n        return total\n    return at_most(k)-at_most(k-1)",
+          "hint": "Subtract the count with at most k minus one from the count with at most k.",
+          "time": "n",
+          "answers": [4, 0, 3, 0, 0, 5]
+        }
+      ]
+    }
+  ]
+}
