@@ -1,0 +1,502 @@
+{
+  "stage": 6,
+  "name": "Python fluency",
+  "groups": [
+    {
+      "concept": "Comprehensions",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "Read a comprehension as an expression followed by a loop and optional condition.",
+      "java": "Comparable to stream.map followed by toList.",
+      "items": [
+        {
+          "title": "Squares",
+          "prompt": "Return each value squared.",
+          "source": "def solve(nums):\n    return [x*x for x in nums]",
+          "hint": "Transform each item.",
+          "time": "n",
+          "answers": [
+            [9, 0, 1, 9],
+            [],
+            [0],
+            [4, 16],
+            [1, 4, 9, 16, 25],
+            [25, 25, 25]
+          ],
+          "starter": "def solve(nums):\n    return [x____x for x in nums]"
+        },
+        {
+          "title": "Positive squares",
+          "prompt": "Square only strictly positive inputs.",
+          "source": "def solve(nums):\n    return [x*x for x in nums if x > 0]",
+          "hint": "Put the filter after the loop.",
+          "time": "n",
+          "answers": [[9, 9], [], [], [16], [1, 4, 9, 16, 25], [25, 25, 25]],
+          "starter": "def solve(nums):\n    return [x*x for x in nums if x >= 0]"
+        },
+        {
+          "title": "Clamp negatives",
+          "prompt": "Replace negative values with zero, keeping other numbers.",
+          "source": "def solve(nums):\n    return [max(0,x) for x in nums]",
+          "hint": "Transform without filtering.",
+          "time": "n",
+          "answers": [[3, 0, 0, 3], [], [0], [0, 4], [1, 2, 3, 4, 5], [5, 5, 5]]
+        }
+      ]
+    },
+    {
+      "concept": "Enumeration",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "enumerate supplies an index and value together.",
+      "java": "The loop unpacks the pair automatically.",
+      "items": [
+        {
+          "title": "Zero locations",
+          "prompt": "Return all indices containing zero.",
+          "source": "def solve(nums):\n    return [i for i,x in enumerate(nums) if x == 0]",
+          "hint": "Filter by value and emit the index.",
+          "time": "n",
+          "answers": [[1], [], [0], [], [], []],
+          "starter": "def solve(nums):\n    return [i for i,x in ____(nums) if x == 0]"
+        },
+        {
+          "title": "Index shift",
+          "prompt": "Add each index to its value.",
+          "source": "def solve(nums):\n    return [i+x for i,x in enumerate(nums)]",
+          "hint": "Use both parts of each pair.",
+          "time": "n",
+          "answers": [
+            [3, 1, 1, 6],
+            [],
+            [0],
+            [-2, 5],
+            [1, 3, 5, 7, 9],
+            [5, 6, 7]
+          ],
+          "starter": "def solve(nums):\n    print([i+x for i,x in enumerate(nums)])"
+        },
+        {
+          "title": "Weighted sum",
+          "prompt": "Multiply each number by its one-based position and sum.",
+          "source": "def solve(nums):\n    return sum(i*x for i,x in enumerate(nums,1))",
+          "hint": "Set the starting counter to one.",
+          "time": "n",
+          "answers": [12, 0, 0, 6, 55, 30]
+        }
+      ]
+    },
+    {
+      "concept": "Parallel loops",
+      "params": "a, b",
+      "cases": [
+        [
+          [2, 1, 2],
+          [3, 1]
+        ],
+        [[], []],
+        [[3], []],
+        [
+          [1, 3],
+          [1, 3]
+        ],
+        [
+          [0, -1],
+          [0, 1]
+        ]
+      ],
+      "tip": "zip stops when either input runs out.",
+      "java": "Use zip to avoid managing two iterators manually.",
+      "items": [
+        {
+          "title": "Zip pairs",
+          "prompt": "Return position pairs as two-item lists, ignoring extra values.",
+          "source": "def solve(a, b):\n    return [[x,y] for x,y in zip(a,b)]",
+          "hint": "Emit a list for each pair.",
+          "time": "n",
+          "answers": [
+            [
+              [2, 3],
+              [1, 1]
+            ],
+            [],
+            [],
+            [
+              [1, 1],
+              [3, 3]
+            ],
+            [
+              [0, 0],
+              [-1, 1]
+            ]
+          ],
+          "starter": "def solve(a, b):\n    return [[x,y] for x,y in ____(a,b)]"
+        },
+        {
+          "title": "Pair maxima",
+          "prompt": "Return the larger value in each pair of corresponding positions. Ignore extras.",
+          "source": "def solve(a, b):\n    return [max(x,y) for x,y in zip(a,b)]",
+          "hint": "Compute one maximum per pair.",
+          "time": "n",
+          "answers": [[3, 1], [], [], [1, 3], [0, 1]],
+          "starter": "def solve(a, b):\n    return [min(x,y) for x,y in zip(a,b)]"
+        },
+        {
+          "title": "First difference",
+          "prompt": "Return the first index where values differ, counting a missing item as different. Return -1 for identical lists.",
+          "source": "def solve(a, b):\n    for i,(x,y) in enumerate(zip(a,b)):\n        if x != y:\n            return i\n    return min(len(a),len(b)) if len(a)!=len(b) else -1",
+          "hint": "Check lengths after the shared prefix.",
+          "time": "n",
+          "answers": [0, -1, 0, -1, 1]
+        }
+      ]
+    },
+    {
+      "concept": "Ordering keys",
+      "params": "words",
+      "cases": [
+        [["tea", "red", "tea"]],
+        [[]],
+        [["a"]],
+        [["go", "gone", "a", "go"]],
+        [["x", "y", "x", "y"]]
+      ],
+      "tip": "sorted accepts a key function and preserves input order on ties.",
+      "java": "key resembles Comparator.comparing.",
+      "items": [
+        {
+          "title": "Shortest first",
+          "prompt": "Sort by length with stable ties.",
+          "source": "def solve(words):\n    return sorted(words, key=len)",
+          "hint": "Pass len without calling it.",
+          "time": "n log n",
+          "answers": [
+            ["tea", "red", "tea"],
+            [],
+            ["a"],
+            ["a", "go", "go", "gone"],
+            ["x", "y", "x", "y"]
+          ],
+          "starter": "def solve(words):\n    return ____(words, key=len)"
+        },
+        {
+          "title": "Longest first",
+          "prompt": "Sort by descending length with stable ties.",
+          "source": "def solve(words):\n    return sorted(words, key=len, reverse=True)",
+          "hint": "Use reverse with a length key.",
+          "time": "n log n",
+          "answers": [
+            ["tea", "red", "tea"],
+            [],
+            ["a"],
+            ["gone", "go", "go", "a"],
+            ["x", "y", "x", "y"]
+          ],
+          "starter": "def solve(words):\n    return sorted(words, key=len, reverse=False)"
+        },
+        {
+          "title": "Length and name",
+          "prompt": "Sort by increasing length then alphabetically.",
+          "source": "def solve(words):\n    return sorted(words, key=lambda w: (len(w),w))",
+          "hint": "Use a tuple to prioritise multiple fields.",
+          "time": "n log n",
+          "answers": [
+            ["red", "tea", "tea"],
+            [],
+            ["a"],
+            ["a", "go", "go", "gone"],
+            ["x", "x", "y", "y"]
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Boolean reductions",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "any stops at a truthy value. all stops at a falsy value.",
+      "java": "These mirror anyMatch and allMatch.",
+      "items": [
+        {
+          "title": "Has negative",
+          "prompt": "Does any item fall below zero?",
+          "source": "def solve(nums):\n    return any(n < 0 for n in nums)",
+          "hint": "Generate a comparison per item.",
+          "time": "n",
+          "answers": [true, false, false, true, false, false],
+          "starter": "def solve(nums):\n    return ____(n < 0 for n in nums)"
+        },
+        {
+          "title": "All positive",
+          "prompt": "Are all items positive? Empty lists pass.",
+          "source": "def solve(nums):\n    return all(n > 0 for n in nums)",
+          "hint": "all accepts an empty iterable.",
+          "time": "n",
+          "answers": [false, true, false, false, true, true],
+          "starter": "def solve(nums):\n    return all(n >= 0 for n in nums)"
+        },
+        {
+          "title": "Strict order",
+          "prompt": "Is each value strictly less than its successor?",
+          "source": "def solve(nums):\n    return all(x < y for x,y in zip(nums, nums[1:]))",
+          "hint": "Pair the list with its tail.",
+          "time": "n",
+          "answers": [false, true, true, true, true, false]
+        }
+      ]
+    },
+    {
+      "concept": "Nested lists",
+      "params": "rows",
+      "cases": [
+        [[[1, 2], [], [3]]],
+        [[]],
+        [[[]]],
+        [
+          [
+            [0, -1],
+            [3, 3]
+          ]
+        ]
+      ],
+      "tip": "Place nested loops in the order you would write them normally.",
+      "java": "Each inner list can have a different length.",
+      "items": [
+        {
+          "title": "Row lengths",
+          "prompt": "Return the length of each row.",
+          "source": "def solve(rows):\n    return [len(row) for row in rows]",
+          "hint": "Map each row to its length.",
+          "time": "n",
+          "answers": [[2, 0, 1], [], [0], [2, 2]],
+          "starter": "def solve(rows):\n    return [____(row) for row in rows]"
+        },
+        {
+          "title": "Flatten",
+          "prompt": "Return all numbers in row order.",
+          "source": "def solve(rows):\n    return [x for row in rows for x in row]",
+          "hint": "Visit the row before visiting its items.",
+          "time": "n",
+          "answers": [[1, 2, 3], [], [], [0, -1, 3, 3]],
+          "starter": "def solve(rows):\n    print([x for row in rows for x in row])"
+        },
+        {
+          "title": "Matrix sum",
+          "prompt": "Sum all numbers across all rows.",
+          "source": "def solve(rows):\n    return sum(sum(row) for row in rows)",
+          "hint": "Reduce each row then reduce the totals.",
+          "time": "n",
+          "answers": [6, 0, 0, 5]
+        }
+      ]
+    },
+    {
+      "concept": "Dictionary expressions",
+      "params": "words",
+      "cases": [
+        [["tea", "red", "tea"]],
+        [[]],
+        [["a"]],
+        [["go", "gone", "a", "go"]],
+        [["x", "y", "x", "y"]]
+      ],
+      "tip": "Use {key: value for ...} to build a dictionary.",
+      "java": "A repeated key overwrites its previous value.",
+      "items": [
+        {
+          "title": "Uppercase map",
+          "prompt": "Map each word to its uppercase version.",
+          "source": "def solve(words):\n    return {w:w.upper() for w in words}",
+          "hint": "Keep the original word as key.",
+          "time": "n",
+          "answers": [
+            {
+              "tea": "TEA",
+              "red": "RED"
+            },
+            {},
+            {
+              "a": "A"
+            },
+            {
+              "go": "GO",
+              "gone": "GONE",
+              "a": "A"
+            },
+            {
+              "x": "X",
+              "y": "Y"
+            }
+          ],
+          "starter": "def solve(words):\n    return {____:w.upper() for w in words}"
+        },
+        {
+          "title": "Final word index",
+          "prompt": "Map each word to its last position.",
+          "source": "def solve(words):\n    return {w:i for i,w in enumerate(words)}",
+          "hint": "Use enumeration and allow overwrites.",
+          "time": "n",
+          "answers": [
+            {
+              "tea": 2,
+              "red": 1
+            },
+            {},
+            {
+              "a": 0
+            },
+            {
+              "go": 3,
+              "gone": 1,
+              "a": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            }
+          ],
+          "starter": "def solve(words):\n    print({w:i for i,w in enumerate(words)})"
+        },
+        {
+          "title": "Short word map",
+          "prompt": "Map words of length at most three to their first letter. Inputs are nonempty words.",
+          "source": "def solve(words):\n    return {w:w[0] for w in words if len(w)<=3}",
+          "hint": "Put the condition after the loop.",
+          "time": "n",
+          "answers": [
+            {
+              "tea": "t",
+              "red": "r"
+            },
+            {},
+            {
+              "a": "a"
+            },
+            {
+              "go": "g",
+              "a": "a"
+            },
+            {
+              "x": "x",
+              "y": "y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Standard library",
+      "params": "s",
+      "cases": [
+        ["banana"],
+        [""],
+        ["a"],
+        ["abba"],
+        ["abc"],
+        ["aaaa"],
+        ["racecar"]
+      ],
+      "tip": "Counter from collections builds frequencies. Missing keys read as zero.",
+      "java": "Counter bundles common HashMap operations.",
+      "items": [
+        {
+          "title": "Count a and b",
+          "prompt": "Return counts for a and b as a two-item list.",
+          "source": "def solve(s):\n    from collections import Counter\n    c = Counter(s)\n    return [c[\"a\"], c[\"b\"]]",
+          "hint": "Read both keys even if absent.",
+          "time": "n",
+          "answers": [
+            [3, 1],
+            [0, 0],
+            [1, 0],
+            [2, 2],
+            [1, 1],
+            [4, 0],
+            [2, 0]
+          ],
+          "starter": "def solve(s):\n    from ____ import Counter\n    c = Counter(s)\n    return [c[\"a\"], c[\"b\"]]"
+        },
+        {
+          "title": "Odd counts",
+          "prompt": "Return sorted letters occurring an odd number of times.",
+          "source": "def solve(s):\n    from collections import Counter\n    return sorted(k for k,v in Counter(s).items() if v%2)",
+          "hint": "Filter the frequency entries by parity.",
+          "time": "n log n",
+          "answers": [["a", "b"], [], ["a"], [], ["a", "b", "c"], [], ["e"]],
+          "starter": "def solve(s):\n    from collections import Counter\n    print(sorted(k for k,v in Counter(s).items() if v%2))"
+        },
+        {
+          "title": "Most common",
+          "prompt": "Return the most frequent letter with first occurrence breaking ties, or an empty string.",
+          "source": "def solve(s):\n    from collections import Counter\n    return Counter(s).most_common(1)[0][0] if s else \"\"",
+          "hint": "most_common returns a list of character and count pairs.",
+          "time": "n",
+          "answers": ["a", "", "a", "a", "a", "a", "r"]
+        }
+      ]
+    },
+    {
+      "concept": "Sequence patterns",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "An adjacent pair can indicate a change. Think about what to do for fewer than two values.",
+      "java": "Use zip or an index loop for neighbour comparisons.",
+      "items": [
+        {
+          "title": "Step sizes",
+          "prompt": "Return each value minus its preceding value, starting from the second.",
+          "source": "def solve(nums):\n    return [b-a for a,b in zip(nums,nums[1:])]",
+          "hint": "Subtract earlier from later.",
+          "time": "n",
+          "answers": [[-3, -1, 4], [], [], [6], [1, 1, 1, 1], [0, 0]],
+          "starter": "def solve(nums):\n    return [b-a for a,b in ____(nums,nums[1:])]"
+        },
+        {
+          "title": "Count rises",
+          "prompt": "Count adjacent pairs where the second value is larger.",
+          "source": "def solve(nums):\n    return sum(a < b for a,b in zip(nums,nums[1:]))",
+          "hint": "Sum boolean comparisons.",
+          "time": "n",
+          "answers": [1, 0, 0, 1, 4, 0],
+          "starter": "def solve(nums):\n    return sum(a <= b for a,b in zip(nums,nums[1:]))"
+        },
+        {
+          "title": "Longest climb",
+          "prompt": "Return the length in elements of the longest contiguous strictly increasing run. Empty gives zero.",
+          "source": "def solve(nums):\n    best = run = int(bool(nums))\n    for a,b in zip(nums,nums[1:]):\n        run = run+1 if b>a else 1\n        best = max(best,run)\n    return best",
+          "hint": "Reset to one at every break. Track the best run separately.",
+          "time": "n",
+          "answers": [2, 0, 1, 2, 5, 1]
+        }
+      ]
+    }
+  ]
+}
