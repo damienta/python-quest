@@ -3,12 +3,14 @@ export type Result = {
   results: { ok: boolean; actual?: string; error?: string }[];
   output: string;
   fault?: string;
+  steps?: { line: number; variables: string; returned?: string }[];
 };
 export function execute(
   code: string,
   lesson: Lesson | undefined,
   submit: boolean,
   onDone: (result: Result) => void,
+  trace = false,
 ) {
   const worker = new Worker(new URL("./python.worker.ts", import.meta.url), {
     type: "module",
@@ -39,9 +41,10 @@ export function execute(
           ),
         5000,
       );
-      const count = submit ? undefined : 2;
+      const count = trace ? 1 : submit ? undefined : 2;
       worker.postMessage({
         code,
+        trace,
         free: !lesson,
         linked: lesson?.stage === 13,
         chain: !!lesson?.returnsChain,

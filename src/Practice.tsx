@@ -27,6 +27,64 @@ function examples(q: Lesson) {
     </div>
   ));
 }
+function Walkthrough({ q }: { q: Lesson }) {
+  const [data, show] = useState<Result>();
+  const [busy, working] = useState(false);
+  const [index, select] = useState(0);
+  const cancel = useRef<() => void>(() => {});
+  useEffect(() => () => cancel.current(), []);
+  const steps = data?.steps ?? [];
+  const step = steps[index];
+  if (!step)
+    return (
+      <>
+        <button
+          disabled={busy}
+          onClick={() => {
+            working(true);
+            cancel.current = execute(
+              q.source,
+              q,
+              false,
+              (r) => {
+                show(r);
+                working(false);
+              },
+              true,
+            );
+          }}
+        >
+          {busy ? "Tracing…" : "Walk through example"}
+        </button>
+        {data && <p>{data.fault ?? "Trace unavailable for this example."}</p>}
+      </>
+    );
+  return (
+    <div className="walk">
+      <small>
+        Line {step.line} ·{" "}
+        {step.returned === undefined ? "Before execution" : "Return value"}
+      </small>
+      <pre>{q.source.split("\n")[step.line - 1].trim()}</pre>
+      <code>{step.returned ?? step.variables}</code>
+      <div className="split">
+        <button disabled={!index} onClick={() => select(index - 1)}>
+          Back
+        </button>
+        <small>
+          {index + 1} / {steps.length}
+        </small>
+        <button
+          disabled={index === steps.length - 1}
+          onClick={() => select(index + 1)}
+        >
+          Step
+        </button>
+      </div>
+      {steps.length === 100 && <small>Showing up to 100 steps.</small>}
+    </div>
+  );
+}
 function Cases({ q, result }: { q: Lesson; result: Result }) {
   const [choice, select] = useState(
     Math.max(
@@ -87,7 +145,8 @@ export default function Practice({
 }: Props & { q?: Lesson }) {
   const id = q?.id ?? "free";
   const starter = q?.starter ?? sample;
-  const code = p.drafts[id] ?? starter;
+  // Completed drafts are cleared for the next visit, not the current editor.
+  const [code, updateCode] = useState(p.drafts[id] ?? starter);
   const [tab, choose] = useState("Examples");
   const [hint, reveal] = useState(0);
   const [result, show] = useState<Result>();
@@ -100,6 +159,7 @@ export default function Practice({
       cancel.current();
       working(false);
     }
+    updateCode(s);
     set((prev) => ({ ...prev, drafts: { ...prev.drafts, [id]: s } }));
     show(undefined);
   }
@@ -140,7 +200,6 @@ export default function Practice({
   const next =
     plan.queue.find((item) => item !== q) ?? lessons[idx + 1] ?? lessons[0];
   const latest = p.history.at(-1);
-  const activeCode = passed && latest?.id === id ? latest.code : code;
   return (
     <div className={"panel workspace " + (!q ? "free" : "")}>
       {q && (
@@ -234,7 +293,8 @@ export default function Practice({
             <>
               <pre>{q.source}</pre>
               <p>{q.hint}</p>
-              <small>Time O({q.time})</small>
+              <p>Time O({q.time})</p>
+              <Walkthrough q={q} />
               <p>
                 Try again from memory. A related question will come back
                 tomorrow.
@@ -269,9 +329,9 @@ export default function Practice({
         </div>
         <Suspense fallback={<div className="editor">Loading editor…</div>}>
           <Editor
-            value={activeCode}
+            value={code}
             change={(s) => {
-              if (s !== activeCode) edit(s);
+              if (s !== code) edit(s);
             }}
             run={() => run(false)}
           />

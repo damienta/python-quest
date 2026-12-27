@@ -3,6 +3,7 @@ import io
 import json
 import traceback
 import reprlib
+import sys
 
 class Output(io.StringIO):
     def write(self, text):
@@ -37,8 +38,29 @@ def explain(error):
     message = f"Line {line} · " if line else ""
     return message + type(error).__name__ + ": " + str(error)[:500] + "\n" + tips.get(type(error), "")
 
+def describe(value):
+    if isinstance(value, Node):
+        return f"Node({value.val})"
+    return reprlib.repr(value)
+
 def check(data):
     results = []
+    steps = []
+    def trace(frame, event, arg):
+        if frame.f_code.co_filename != "solution.py":
+            return None
+        if len(steps) < 100 and event in ("line", "return"):
+            variables = ", ".join(
+                f"{key} = {describe(value)}"
+                for key, value in frame.f_locals.items()
+                if not callable(value) and not key.startswith(".")
+            )
+            step = dict(line=frame.f_lineno, variables=variables)
+            if event == "return":
+                step["returned"] = describe(arg)
+            steps.append(step)
+        return trace
+
     output = Output()
     with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
         for i, args in enumerate(data["cases"]):
@@ -52,7 +74,12 @@ def check(data):
                     break
                 if not callable(namespace.get("solve")):
                     raise ValueError("Keep a function named solve with the original parameters.")
-                actual = namespace["solve"](*args)
+                if data.get("trace"):
+                    sys.settrace(trace)
+                try:
+                    actual = namespace["solve"](*args)
+                finally:
+                    sys.settrace(None)
                 if data["chain"]:
                     actual = values_of(actual)
                 expected = data["answers"][i]
@@ -61,6 +88,6 @@ def check(data):
                 results.append(dict(ok=False, error=explain(error)))
                 if isinstance(error, SyntaxError):
                     break
-    return json.dumps(dict(results=results,output=output.getvalue()))
+    return json.dumps(dict(results=results,output=output.getvalue(),steps=steps))
 
 check(json.loads(payload))

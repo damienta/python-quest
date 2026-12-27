@@ -1,3 +1,18 @@
+.walk {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.walk code {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  color: var(--green);
+}
+.walk button {
+  padding: 8px 12px;
+}
 * {
   box-sizing: border-box;
 }
@@ -706,7 +721,7 @@ summary::-webkit-details-marker {
 }
 .edbar span:last-child {
   color: var(--muted);
-  font: 13px inherit;
+  font-size: 13px;
 }
 .edbar button,
 .split > button {
