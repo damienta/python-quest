@@ -1,0 +1,421 @@
+{
+  "stage": 5,
+  "name": "Sets & tuples",
+  "groups": [
+    {
+      "concept": "Set basics",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "set removes duplicates. Sort the result when order matters.",
+      "java": "Use set() for an empty HashSet. {} is a dictionary.",
+      "items": [
+        {
+          "title": "Distinct numbers",
+          "prompt": "Return the number of different values.",
+          "source": "def solve(nums):\n    return len(set(nums))",
+          "hint": "Measure the set.",
+          "time": "n",
+          "answers": [3, 0, 1, 2, 5, 1],
+          "starter": "def solve(nums):\n    return ____(set(nums))"
+        },
+        {
+          "title": "Duplicates",
+          "prompt": "Return whether any value repeats.",
+          "source": "def solve(nums):\n    return len(nums) != len(set(nums))",
+          "hint": "Compare sizes.",
+          "time": "n",
+          "answers": [true, false, false, false, false, true],
+          "starter": "def solve(nums):\n    return len(nums) == len(set(nums))"
+        },
+        {
+          "title": "Unique sorted",
+          "prompt": "Return different numbers in ascending order.",
+          "source": "def solve(nums):\n    return sorted(set(nums))",
+          "hint": "Deduplicate before sorting.",
+          "time": "n log n",
+          "answers": [[-1, 0, 3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]]
+        }
+      ]
+    },
+    {
+      "concept": "Set operations",
+      "params": "a, b",
+      "cases": [
+        [
+          [2, 1, 2],
+          [3, 1]
+        ],
+        [[], []],
+        [[3], []],
+        [
+          [1, 3],
+          [1, 3]
+        ],
+        [
+          [0, -1],
+          [0, 1]
+        ]
+      ],
+      "tip": "Union collects both sides. Intersection keeps shared elements.",
+      "java": "Set methods can accept a list directly.",
+      "items": [
+        {
+          "title": "Common values",
+          "prompt": "Return sorted distinct shared values.",
+          "source": "def solve(a, b):\n    return sorted(set(a).intersection(b))",
+          "hint": "Keep matches from both sides.",
+          "time": "n log n",
+          "answers": [[1], [], [], [1, 3], [0]],
+          "starter": "def solve(a, b):\n    return ____(set(a).intersection(b))"
+        },
+        {
+          "title": "All values",
+          "prompt": "Return sorted distinct values from either list.",
+          "source": "def solve(a, b):\n    return sorted(set(a).union(b))",
+          "hint": "Merge before sorting.",
+          "time": "n log n",
+          "answers": [[1, 2, 3], [], [3], [1, 3], [-1, 0, 1]],
+          "starter": "def solve(a, b):\n    print(sorted(set(a).union(b)))"
+        },
+        {
+          "title": "Only left",
+          "prompt": "Return sorted distinct values in a but absent from b.",
+          "source": "def solve(a, b):\n    return sorted(set(a).difference(b))",
+          "hint": "Subtract the right set from the left.",
+          "time": "n log n",
+          "answers": [[2], [], [3], [], [-1]]
+        }
+      ]
+    },
+    {
+      "concept": "Relationships",
+      "params": "a, b",
+      "cases": [
+        [
+          [2, 1, 2],
+          [3, 1]
+        ],
+        [[], []],
+        [[3], []],
+        [
+          [1, 3],
+          [1, 3]
+        ],
+        [
+          [0, -1],
+          [0, 1]
+        ]
+      ],
+      "tip": "Subset tests ignore duplicates. Disjoint sets share nothing.",
+      "java": "issubset reverses the perspective of containsAll.",
+      "items": [
+        {
+          "title": "Coverage",
+          "prompt": "Is every value of a also in b?",
+          "source": "def solve(a, b):\n    return set(a).issubset(b)",
+          "hint": "Check inclusion of a in b.",
+          "time": "n",
+          "answers": [false, true, false, true, false],
+          "starter": "def solve(a, b):\n    return ____(a).issubset(b)"
+        },
+        {
+          "title": "No overlap",
+          "prompt": "Do the two lists share no values?",
+          "source": "def solve(a, b):\n    return set(a).isdisjoint(b)",
+          "hint": "Test disjointness directly.",
+          "time": "n",
+          "answers": [false, true, true, false, false],
+          "starter": "def solve(a, b):\n    return set(a).issubset(b)"
+        },
+        {
+          "title": "Same contents",
+          "prompt": "Do a and b contain the same distinct values?",
+          "source": "def solve(a, b):\n    return set(a) == set(b)",
+          "hint": "Convert both lists to sets.",
+          "time": "n",
+          "answers": [false, true, false, true, false]
+        }
+      ]
+    },
+    {
+      "concept": "Updating sets",
+      "params": "nums, target",
+      "cases": [
+        [[2, 3, 2, 4], 2],
+        [[], 3],
+        [[1], 0],
+        [[4, 4], 4],
+        [[-1, 1, 0], 0],
+        [[2, 1, 3, 4], 5]
+      ],
+      "tip": "add inserts one value. discard tolerates missing values.",
+      "java": "discard behaves like HashSet.remove.",
+      "items": [
+        {
+          "title": "Insert once",
+          "prompt": "Count distinct numbers after including target.",
+          "source": "def solve(nums, target):\n    s = set(nums)\n    s.add(target)\n    return len(s)",
+          "hint": "Adding an existing value changes nothing.",
+          "time": "n",
+          "answers": [3, 1, 2, 1, 3, 5],
+          "starter": "def solve(nums, target):\n    s = ____(nums)\n    s.add(target)\n    return len(s)"
+        },
+        {
+          "title": "Discard target",
+          "prompt": "Count distinct numbers other than target.",
+          "source": "def solve(nums, target):\n    s = set(nums)\n    s.discard(target)\n    return len(s)",
+          "hint": "Remove from a set.",
+          "time": "n",
+          "answers": [2, 0, 1, 0, 2, 4],
+          "starter": "def solve(nums, target):\n    s = set(nums)\n    s.add(target)\n    return len(s)"
+        },
+        {
+          "title": "Toggle membership",
+          "prompt": "Toggle target in the distinct values. Return the sorted result.",
+          "source": "def solve(nums, target):\n    s = set(nums)\n    if target in s:\n        s.remove(target)\n    else:\n        s.add(target)\n    return sorted(s)",
+          "hint": "Branch on membership before modifying the set.",
+          "time": "n log n",
+          "answers": [[3, 4], [3], [0, 1], [], [-1, 1], [1, 2, 3, 4, 5]]
+        }
+      ]
+    },
+    {
+      "concept": "Tracking visits",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "Check membership before inserting to detect a previous visit.",
+      "java": "Keep a set alongside an ordered result.",
+      "items": [
+        {
+          "title": "First repeat",
+          "prompt": "Return the first value encountered twice or None.",
+          "source": "def solve(nums):\n    seen = set()\n    for n in nums:\n        if n in seen:\n            return n\n        seen.add(n)\n    return None",
+          "hint": "Stop on the earliest repeated visit.",
+          "time": "n",
+          "answers": [3, null, null, null, null, 5],
+          "starter": "def solve(nums):\n    seen = ____()\n    for n in nums:\n        if n in seen:\n            return n\n        seen.add(n)\n    return None"
+        },
+        {
+          "title": "Keep firsts",
+          "prompt": "Remove duplicates preserving first occurrence order.",
+          "source": "def solve(nums):\n    seen = set()\n    out = []\n    for n in nums:\n        if n not in seen:\n            out.append(n)\n            seen.add(n)\n    return out",
+          "hint": "Append only unseen values.",
+          "time": "n",
+          "answers": [[3, 0, -1], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]],
+          "starter": "def solve(nums):\n    seen = set()\n    out = []\n    for n in nums:\n        if n not in seen:\n            out.add(n)\n            seen.add(n)\n    return out"
+        },
+        {
+          "title": "Keep lasts",
+          "prompt": "Keep only the last occurrence of each number in original order.",
+          "source": "def solve(nums):\n    return list(dict.fromkeys(nums[::-1]))[::-1]",
+          "hint": "Reverse before and after deduplicating by first appearance.",
+          "time": "n",
+          "answers": [[0, -1, 3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]]
+        }
+      ]
+    },
+    {
+      "concept": "Unpacking",
+      "params": "p, q",
+      "cases": [
+        [
+          [1, 2],
+          [3, 4]
+        ],
+        [
+          [0, 0],
+          [-1, 1]
+        ],
+        [
+          [3, -2],
+          [3, -2]
+        ],
+        [
+          [1, 0],
+          [0, 1]
+        ]
+      ],
+      "tip": "Each point contains two integers. Unpack a pair with x, y = p.",
+      "java": "Tuple unpacking declares multiple local names.",
+      "items": [
+        {
+          "title": "Horizontal change",
+          "prompt": "Return the change in x from p to q.",
+          "source": "def solve(p, q):\n    x, y = p\n    return q[0] - x",
+          "hint": "Subtract the starting coordinate.",
+          "time": "1",
+          "answers": [2, -1, 0, -1],
+          "starter": "def solve(p, q):\n    x, y = p\n    return ____[0] - x"
+        },
+        {
+          "title": "Swap axes",
+          "prompt": "Return p with coordinates swapped as a list.",
+          "source": "def solve(p, q):\n    x, y = p\n    return [y, x]",
+          "hint": "Reverse the unpacked names.",
+          "time": "1",
+          "answers": [
+            [2, 1],
+            [0, 0],
+            [-2, 3],
+            [0, 1]
+          ],
+          "starter": "def solve(p, q):\n    x, y = p\n    print([y, x])"
+        },
+        {
+          "title": "Grid distance",
+          "prompt": "Return the number of horizontal and vertical unit moves from p to q.",
+          "source": "def solve(p, q):\n    x, y = p\n    a, b = q\n    return abs(x-a) + abs(y-b)",
+          "hint": "Add the two absolute differences.",
+          "time": "1",
+          "answers": [4, 2, 0, 2]
+        }
+      ]
+    },
+    {
+      "concept": "Tuple keys",
+      "params": "points",
+      "cases": [
+        [
+          [
+            [1, 2],
+            [2, 1],
+            [1, 2]
+          ]
+        ],
+        [[]],
+        [[[0, 0]]],
+        [
+          [
+            [3, 3],
+            [3, 3]
+          ]
+        ]
+      ],
+      "tip": "Lists cannot be set elements. A tuple of numbers can.",
+      "java": "Tuple keys compare coordinates by value.",
+      "items": [
+        {
+          "title": "Unique points",
+          "prompt": "Count distinct coordinate pairs.",
+          "source": "def solve(points):\n    return len(set(map(tuple, points)))",
+          "hint": "Convert each point to a tuple first.",
+          "time": "n",
+          "answers": [2, 0, 1, 1],
+          "starter": "def solve(points):\n    return ____(set(map(tuple, points)))"
+        },
+        {
+          "title": "Unique rows",
+          "prompt": "Count distinct second coordinates.",
+          "source": "def solve(points):\n    return len({y for x, y in points})",
+          "hint": "Collect only y values.",
+          "time": "n",
+          "answers": [2, 0, 1, 1],
+          "starter": "def solve(points):\n    print(len({y for x, y in points}))"
+        },
+        {
+          "title": "Undirected edges",
+          "prompt": "Treat each pair as an edge. Count distinct edges ignoring direction.",
+          "source": "def solve(points):\n    return len({tuple(sorted(p)) for p in points})",
+          "hint": "Sort endpoints before converting to a tuple.",
+          "time": "n",
+          "answers": [1, 0, 1, 1]
+        }
+      ]
+    },
+    {
+      "concept": "Pairs",
+      "params": "a, b",
+      "cases": [
+        [
+          [2, 1, 3],
+          [4, 5, 6]
+        ],
+        [[], []],
+        [[1], [2]],
+        [
+          [0, 1],
+          [-1, 2]
+        ]
+      ],
+      "tip": "zip matches positions and stops at the shortest input.",
+      "java": "Iterate over corresponding values without index arithmetic.",
+      "items": [
+        {
+          "title": "Pair sums",
+          "prompt": "Return elementwise sums.",
+          "source": "def solve(a, b):\n    return [x+y for x,y in zip(a,b)]",
+          "hint": "Add values from each pair.",
+          "time": "n",
+          "answers": [[6, 6, 9], [], [3], [-1, 3]],
+          "starter": "def solve(a, b):\n    return [x____y for x,y in zip(a,b)]"
+        },
+        {
+          "title": "Matching positions",
+          "prompt": "Count positions where both lists match.",
+          "source": "def solve(a, b):\n    return sum(x == y for x,y in zip(a,b))",
+          "hint": "True contributes one to a sum.",
+          "time": "n",
+          "answers": [0, 0, 0, 0],
+          "starter": "def solve(a, b):\n    return sum(x != y for x,y in zip(a,b))"
+        },
+        {
+          "title": "Dot product",
+          "prompt": "Return the sum of elementwise products.",
+          "source": "def solve(a, b):\n    return sum(x*y for x,y in zip(a,b))",
+          "hint": "Multiply before accumulating.",
+          "time": "n",
+          "answers": [31, 0, 2, 2]
+        }
+      ]
+    },
+    {
+      "concept": "Number gaps",
+      "params": "nums",
+      "cases": [[[3, 0, 1]], [[]], [[1]], [[0, 1, 2]], [[0, 2, 3, 5, 6]]],
+      "tip": "Use a set when repeatedly checking whether candidates exist.",
+      "java": "Membership in a set takes constant time on average.",
+      "items": [
+        {
+          "title": "Zero present",
+          "prompt": "Return whether zero appears.",
+          "source": "def solve(nums):\n    return 0 in set(nums)",
+          "hint": "Check membership of zero.",
+          "time": "n",
+          "answers": [true, false, false, true, true],
+          "starter": "def solve(nums):\n    return ____ in set(nums)"
+        },
+        {
+          "title": "Positive coverage",
+          "prompt": "Count distinct integers from 1 through 3 present in nums.",
+          "source": "def solve(nums):\n    return len(set(nums).intersection([1,2,3]))",
+          "hint": "Intersect with the allowed range.",
+          "time": "n",
+          "answers": [2, 0, 1, 2, 2],
+          "starter": "def solve(nums):\n    print(len(set(nums).intersection([1,2,3])))"
+        },
+        {
+          "title": "First gap",
+          "prompt": "Find the smallest missing non-negative integer.",
+          "source": "def solve(nums):\n    seen = set(nums)\n    i = 0\n    while i in seen:\n        i += 1\n    return i",
+          "hint": "Start at zero. Each successful lookup rules out a different number.",
+          "time": "n",
+          "answers": [2, 0, 0, 3, 1]
+        }
+      ]
+    }
+  ]
+}

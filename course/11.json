@@ -1,0 +1,165 @@
+{
+  "stage": 11,
+  "name": "Binary search",
+  "groups": [
+    {
+      "concept": "Boundaries",
+      "params": "nums, target",
+      "cases": [
+        [[1, 1, 2, 4], 1],
+        [[], 0],
+        [[0], -1],
+        [[1, 2, 3], 4],
+        [[-1, 1, 1, 2], 1],
+        [[2, 2], 2]
+      ],
+      "tip": "Inputs are sorted ascending. Keep the lower bound inclusive and the upper bound exclusive.",
+      "java": "bisect_left returns an insertion point.",
+      "items": [
+        {
+          "title": "Lower bound",
+          "prompt": "Return the first index with value at least target, or the length.",
+          "source": "def solve(nums, target):\n    l,r=0,len(nums)\n    while l<r:\n        m=(l+r)//2\n        if nums[m]<target: l=m+1\n        else: r=m\n    return l",
+          "hint": "Discard the middle when it is strictly too small.",
+          "time": "log n",
+          "answers": [0, 0, 0, 3, 1, 0]
+        },
+        {
+          "title": "Upper bound",
+          "prompt": "Return the first index strictly greater than target, or the length.",
+          "source": "def solve(nums, target):\n    l,r=0,len(nums)\n    while l<r:\n        m=(l+r)//2\n        if nums[m]<=target: l=m+1\n        else: r=m\n    return l",
+          "hint": "Equal values must also be discarded.",
+          "time": "log n",
+          "answers": [2, 0, 0, 3, 3, 2]
+        },
+        {
+          "title": "First match",
+          "prompt": "Return the first target position or -1 in logarithmic time.",
+          "source": "def solve(nums, target):\n    from bisect import bisect_left\n    i=bisect_left(nums,target)\n    return i if i<len(nums) and nums[i]==target else -1",
+          "hint": "Check both the insertion position and its value.",
+          "time": "log n",
+          "answers": [0, -1, -1, -1, 1, 0]
+        }
+      ]
+    },
+    {
+      "concept": "Range queries",
+      "params": "nums, target",
+      "cases": [
+        [[1, 1, 2, 4], 1],
+        [[], 0],
+        [[0], -1],
+        [[1, 2, 3], 4],
+        [[-1, 1, 1, 2], 1],
+        [[2, 2], 2]
+      ],
+      "tip": "bisect_left and bisect_right delimit the block equal to target in sorted nums.",
+      "java": "The right bound is exclusive.",
+      "items": [
+        {
+          "title": "Occurrences",
+          "prompt": "Count copies of target in logarithmic time.",
+          "source": "def solve(nums, target):\n    from bisect import bisect_left,bisect_right\n    return bisect_right(nums,target)-bisect_left(nums,target)",
+          "hint": "Subtract insertion positions.",
+          "time": "log n",
+          "answers": [2, 0, 0, 0, 2, 2]
+        },
+        {
+          "title": "Matching interval",
+          "prompt": "Return inclusive first and last indices of target, or [-1,-1].",
+          "source": "def solve(nums, target):\n    from bisect import bisect_left,bisect_right\n    l,r=bisect_left(nums,target),bisect_right(nums,target)\n    return [l,r-1] if l<r else [-1,-1]",
+          "hint": "An empty range means no match.",
+          "time": "log n",
+          "answers": [
+            [0, 1],
+            [-1, -1],
+            [-1, -1],
+            [-1, -1],
+            [1, 2],
+            [0, 1]
+          ]
+        },
+        {
+          "title": "Closest number",
+          "prompt": "Return the value nearest target, choosing the smaller on ties. Empty gives None.",
+          "source": "def solve(nums, target):\n    from bisect import bisect_left\n    i=bisect_left(nums,target)\n    return min(nums[max(0,i-1):i+1],key=lambda v:(abs(v-target),v),default=None)",
+          "hint": "Only neighbours of the insertion point can win.",
+          "time": "log n",
+          "answers": [1, null, 0, 3, 1, 2]
+        }
+      ]
+    },
+    {
+      "concept": "Integer search",
+      "params": "n",
+      "cases": [[0], [1], [2], [9], [10], [64], [81]],
+      "tip": "Search a monotone condition over possible integer answers.",
+      "java": "Use // to keep the midpoint integral.",
+      "items": [
+        {
+          "title": "Floor root",
+          "prompt": "Largest non-negative integer with square at most n?",
+          "source": "def solve(n):\n    l,r=0,n+1\n    while l+1<r:\n        m=(l+r)//2\n        if m*m<=n: l=m\n        else: r=m\n    return l",
+          "hint": "Keep a feasible left endpoint.",
+          "time": "log n",
+          "answers": [0, 1, 1, 3, 3, 8, 9]
+        },
+        {
+          "title": "Square test",
+          "prompt": "Is n a perfect square? Avoid floating point.",
+          "source": "def solve(n):\n    from math import isqrt\n    return isqrt(n)**2==n",
+          "hint": "Use an integer square root and verify it.",
+          "time": "log n",
+          "answers": [true, true, false, true, false, true, true]
+        },
+        {
+          "title": "Row builder",
+          "prompt": "How many complete rows of sizes 1,2,3 and so on can n coins form?",
+          "source": "def solve(n):\n    l,r=0,n+1\n    while l+1<r:\n        m=(l+r)//2\n        if m*(m+1)//2<=n: l=m\n        else: r=m\n    return l",
+          "hint": "The first m rows require the triangular number m times m plus one divided by two.",
+          "time": "log n",
+          "answers": [0, 1, 1, 3, 4, 10, 12]
+        }
+      ]
+    },
+    {
+      "concept": "Rotated arrays",
+      "params": "nums, target",
+      "cases": [
+        [[4, 5, 1, 2, 3], 2],
+        [[1], 4],
+        [[2, 1], 2],
+        [[1, 2, 3], 3],
+        [[7, 9, 10, 1, 4], 6]
+      ],
+      "tip": "A nonempty ascending list of distinct numbers has been rotated. One half is always sorted.",
+      "java": "Keep inclusive endpoints when testing the last value.",
+      "items": [
+        {
+          "title": "Pivot index",
+          "prompt": "Return the index of the smallest item. Ignore target.",
+          "source": "def solve(nums, target):\n    l,r=0,len(nums)-1\n    while l<r:\n        m=(l+r)//2\n        if nums[m]>nums[r]: l=m+1\n        else: r=m\n    return l",
+          "hint": "Compare the middle to the right endpoint.",
+          "time": "log n",
+          "answers": [2, 0, 1, 0, 3]
+        },
+        {
+          "title": "Virtual order",
+          "prompt": "Return the zero-based rank of target in sorted order or -1.",
+          "source": "def solve(nums, target):\n    from bisect import bisect_left\n    a=sorted(nums)\n    i=bisect_left(a,target)\n    return i if i<len(a) and a[i]==target else -1",
+          "hint": "Sort a copy before checking the insertion point.",
+          "time": "n log n",
+          "answers": [1, -1, 1, 2, -1]
+        },
+        {
+          "title": "Rotated lookup",
+          "prompt": "Locate target in the original rotated list in logarithmic time. Return -1 on a miss.",
+          "source": "def solve(nums, target):\n    l,r=0,len(nums)-1\n    while l<=r:\n        m=(l+r)//2\n        if nums[m]==target: return m\n        if nums[l]<=nums[m]:\n            if nums[l]<=target<nums[m]: r=m-1\n            else: l=m+1\n        elif nums[m]<target<=nums[r]: l=m+1\n        else: r=m-1\n    return -1",
+          "hint": "Identify the sorted half and decide if its bounds contain target.",
+          "time": "log n",
+          "answers": [3, -1, 0, 2, -1]
+        }
+      ]
+    }
+  ]
+}

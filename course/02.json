@@ -1,0 +1,431 @@
+{
+  "stage": 2,
+  "name": "Lists",
+  "groups": [
+    {
+      "concept": "Indexing",
+      "params": "nums",
+      "cases": [
+        [[3, 1, 2]],
+        [[7]],
+        [[0, 0]],
+        [[-3, -2, -4]],
+        [[4, 1, 2, 3, 4]]
+      ],
+      "tip": "Lists start at index 0. Negative indices count back from the end.",
+      "java": "nums[-1] gives the last item without calling size().",
+      "items": [
+        {
+          "title": "First value",
+          "prompt": "Return the first item of a nonempty list.",
+          "source": "def solve(nums):\n    return nums[0]",
+          "hint": "The first valid index is zero.",
+          "time": "1",
+          "answers": [3, 7, 0, -3, 4],
+          "starter": "def solve(nums):\n    return nums[____]"
+        },
+        {
+          "title": "Last value",
+          "prompt": "Return the last item.",
+          "source": "def solve(nums):\n    return nums[-1]",
+          "hint": "Count one place backwards from the end.",
+          "time": "1",
+          "answers": [2, 7, 0, -4, 4],
+          "starter": "def solve(nums):\n    return nums[0]"
+        },
+        {
+          "title": "Middle value",
+          "prompt": "Return the middle item, choosing the right middle for even lengths.",
+          "source": "def solve(nums):\n    return nums[len(nums) // 2]",
+          "hint": "Halve the length with integer division to get the index.",
+          "time": "1",
+          "answers": [1, 7, 0, -2, 2]
+        }
+      ]
+    },
+    {
+      "concept": "Slicing",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "nums[start:stop:step] makes a new list and excludes stop.",
+      "java": "A slice resembles subList but produces a shallow copy.",
+      "items": [
+        {
+          "title": "First pair",
+          "prompt": "Return up to the first two items.",
+          "source": "def solve(nums):\n    return nums[:2]",
+          "hint": "Omit the start to begin at zero.",
+          "time": "n",
+          "answers": [[3, 0], [], [0], [-2, 4], [1, 2], [5, 5]],
+          "starter": "def solve(nums):\n    return nums[:____]"
+        },
+        {
+          "title": "Tail",
+          "prompt": "Return everything except the first item.",
+          "source": "def solve(nums):\n    return nums[1:]",
+          "hint": "Start at index one and omit the stop.",
+          "time": "n",
+          "answers": [[0, -1, 3], [], [], [4], [2, 3, 4, 5], [5, 5]],
+          "starter": "def solve(nums):\n    return nums[:1]"
+        },
+        {
+          "title": "Inner values",
+          "prompt": "Remove the first and last items. Return an empty list if nothing remains.",
+          "source": "def solve(nums):\n    return nums[1:-1]",
+          "hint": "Use a negative stop to exclude the last element.",
+          "time": "n",
+          "answers": [[0, -1], [], [], [], [2, 3, 4], [5]]
+        }
+      ]
+    },
+    {
+      "concept": "Strides",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "The third slice field sets the step. Negative steps move backwards.",
+      "java": "A reverse slice leaves the source unchanged.",
+      "items": [
+        {
+          "title": "Reverse order",
+          "prompt": "Return a reversed copy.",
+          "source": "def solve(nums):\n    return nums[::-1]",
+          "hint": "A step of minus one walks backwards.",
+          "time": "n",
+          "answers": [
+            [3, -1, 0, 3],
+            [],
+            [0],
+            [4, -2],
+            [5, 4, 3, 2, 1],
+            [5, 5, 5]
+          ],
+          "starter": "def solve(nums):\n    return nums[::-____]"
+        },
+        {
+          "title": "Even positions",
+          "prompt": "Return items at indices 0, 2, 4 and so on.",
+          "source": "def solve(nums):\n    return nums[::2]",
+          "hint": "Start at zero and jump by two.",
+          "time": "n",
+          "answers": [[3, -1], [], [0], [-2], [1, 3, 5], [5, 5]],
+          "starter": "def solve(nums):\n    return nums[1::2]"
+        },
+        {
+          "title": "Alternate from end",
+          "prompt": "Start at the last item and take every other item backwards.",
+          "source": "def solve(nums):\n    return nums[::-2]",
+          "hint": "Combine the backward direction with stride two.",
+          "time": "n",
+          "answers": [[3, 0], [], [0], [4], [5, 3, 1], [5, 5]]
+        }
+      ]
+    },
+    {
+      "concept": "Building lists",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "append adds a single value. extend adds each value from another iterable.",
+      "java": "append resembles ArrayList.add. extend resembles addAll.",
+      "items": [
+        {
+          "title": "Add a zero",
+          "prompt": "Return the list with a single zero added at the end.",
+          "source": "def solve(nums):\n    nums.append(0)\n    return nums",
+          "hint": "append changes the list and returns None.",
+          "time": "n",
+          "answers": [
+            [3, 0, -1, 3, 0],
+            [0],
+            [0, 0],
+            [-2, 4, 0],
+            [1, 2, 3, 4, 5, 0],
+            [5, 5, 5, 0]
+          ],
+          "starter": "def solve(nums):\n    nums.____(0)\n    return nums"
+        },
+        {
+          "title": "Add a pair",
+          "prompt": "Add 1 then 2 as separate items at the end and return the list.",
+          "source": "def solve(nums):\n    nums.extend([1, 2])\n    return nums",
+          "hint": "Extend with two values to avoid a nested list.",
+          "time": "n",
+          "answers": [
+            [3, 0, -1, 3, 1, 2],
+            [1, 2],
+            [0, 1, 2],
+            [-2, 4, 1, 2],
+            [1, 2, 3, 4, 5, 1, 2],
+            [5, 5, 5, 1, 2]
+          ],
+          "starter": "def solve(nums):\n    nums.append([1, 2])\n    return nums"
+        },
+        {
+          "title": "Mirror",
+          "prompt": "Return the values followed by the same values in reverse order.",
+          "source": "def solve(nums):\n    return nums + nums[::-1]",
+          "hint": "Combine two lists using plus.",
+          "time": "n",
+          "answers": [
+            [3, 0, -1, 3, 3, -1, 0, 3],
+            [],
+            [0, 0],
+            [-2, 4, 4, -2],
+            [1, 2, 3, 4, 5, 5, 4, 3, 2, 1],
+            [5, 5, 5, 5, 5, 5]
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Filtering",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "Create an empty result. Append only items satisfying your condition, preserving their order.",
+      "java": "Use for n in nums in place of the enhanced for loop.",
+      "items": [
+        {
+          "title": "Keep positives",
+          "prompt": "Return just the strictly positive numbers.",
+          "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if n > 0:\n            out.append(n)\n    return out",
+          "hint": "Check each number against zero.",
+          "time": "n",
+          "answers": [[3, 3], [], [], [4], [1, 2, 3, 4, 5], [5, 5, 5]],
+          "starter": "def solve(nums):\n    out = []\n    for n in nums:\n        if n > ____:\n            out.append(n)\n    return out"
+        },
+        {
+          "title": "Filter a list",
+          "prompt": "Return all non-negative numbers, including zero.",
+          "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if n >= 0:\n            out.append(n)\n    return out",
+          "hint": "Make sure your comparison keeps the boundary value.",
+          "time": "n",
+          "answers": [[3, 0, 3], [], [0], [4], [1, 2, 3, 4, 5], [5, 5, 5]],
+          "starter": "def solve(nums):\n    out = []\n    for n in nums:\n        if n > 0:\n            out.append(n)\n    return out"
+        },
+        {
+          "title": "Even values",
+          "prompt": "Return all even numbers, including negatives and zero.",
+          "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if n % 2 == 0:\n            out.append(n)\n    return out",
+          "hint": "Test the remainder after division by two.",
+          "time": "n",
+          "answers": [[0], [], [0], [-2, 4], [2, 4], []]
+        }
+      ]
+    },
+    {
+      "concept": "Searching",
+      "params": "nums, target",
+      "cases": [
+        [[2, 3, 2, 4], 2],
+        [[], 3],
+        [[1], 0],
+        [[4, 4], 4],
+        [[-1, 1, 0], 0],
+        [[2, 1, 3, 4], 5]
+      ],
+      "tip": "Use in for membership and count for frequency. index raises ValueError on a miss.",
+      "java": "Guard index with a membership test to mimic indexOf.",
+      "items": [
+        {
+          "title": "Contains target",
+          "prompt": "Return whether target appears.",
+          "source": "def solve(nums, target):\n    return target in nums",
+          "hint": "Membership returns a boolean.",
+          "time": "n",
+          "answers": [true, false, false, true, true, false],
+          "starter": "def solve(nums, target):\n    return ____ in nums"
+        },
+        {
+          "title": "Target frequency",
+          "prompt": "Count all occurrences of target.",
+          "source": "def solve(nums, target):\n    return nums.count(target)",
+          "hint": "Use the list method that counts equal elements.",
+          "time": "n",
+          "answers": [2, 0, 0, 2, 1, 0],
+          "starter": "def solve(nums, target):\n    return nums.index(target)"
+        },
+        {
+          "title": "Locate target",
+          "prompt": "Return the first matching index or -1 if missing.",
+          "source": "def solve(nums, target):\n    return nums.index(target) if target in nums else -1",
+          "hint": "Check membership before looking up the position.",
+          "time": "n",
+          "answers": [0, -1, -1, 0, 2, -1]
+        }
+      ]
+    },
+    {
+      "concept": "Ordering",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "sorted returns a copy. list.sort changes the original and returns None.",
+      "java": "Use reverse=True for descending order.",
+      "items": [
+        {
+          "title": "Sort ascending",
+          "prompt": "Return numbers in ascending order.",
+          "source": "def solve(nums):\n    return sorted(nums)",
+          "hint": "Pass the entire list to sorted.",
+          "time": "n log n",
+          "answers": [
+            [-1, 0, 3, 3],
+            [],
+            [0],
+            [-2, 4],
+            [1, 2, 3, 4, 5],
+            [5, 5, 5]
+          ],
+          "starter": "def solve(nums):\n    return ____(nums)"
+        },
+        {
+          "title": "Descending values",
+          "prompt": "Return values from largest to smallest.",
+          "source": "def solve(nums):\n    return sorted(nums, reverse=True)",
+          "hint": "Use the reverse keyword on sorted.",
+          "time": "n log n",
+          "answers": [
+            [3, 3, 0, -1],
+            [],
+            [0],
+            [4, -2],
+            [5, 4, 3, 2, 1],
+            [5, 5, 5]
+          ],
+          "starter": "def solve(nums):\n    return sorted(nums, reverse=False)"
+        },
+        {
+          "title": "Smallest three",
+          "prompt": "Return the three smallest values in ascending order, or all if fewer.",
+          "source": "def solve(nums):\n    return sorted(nums)[:3]",
+          "hint": "Slice the sorted result. Duplicates still count.",
+          "time": "n log n",
+          "answers": [[-1, 0, 3], [], [0], [-2, 4], [1, 2, 3], [5, 5, 5]]
+        }
+      ]
+    },
+    {
+      "concept": "Removing items",
+      "params": "nums",
+      "cases": [
+        [[3, 1, 2]],
+        [[7]],
+        [[0, 0]],
+        [[-3, -2, -4]],
+        [[4, 1, 2, 3, 4]]
+      ],
+      "tip": "pop removes and returns an item at an index. remove deletes the first matching value.",
+      "java": "pop takes an index. remove always takes a value.",
+      "items": [
+        {
+          "title": "Pop the end",
+          "prompt": "Remove and return the final value of a nonempty list.",
+          "source": "def solve(nums):\n    return nums.pop()",
+          "hint": "With no argument pop targets the end.",
+          "time": "1",
+          "answers": [2, 7, 0, -4, 4],
+          "starter": "def solve(nums):\n    return nums.____()"
+        },
+        {
+          "title": "Take the front",
+          "prompt": "Remove and return the first value.",
+          "source": "def solve(nums):\n    return nums.pop(0)",
+          "hint": "Supply the first index. Later items shift left.",
+          "time": "n",
+          "answers": [3, 7, 0, -3, 4],
+          "starter": "def solve(nums):\n    print(nums.pop(0))"
+        },
+        {
+          "title": "Drop one minimum",
+          "prompt": "Remove only the first smallest item and return the remaining list in original order.",
+          "source": "def solve(nums):\n    nums.remove(min(nums))\n    return nums",
+          "hint": "Find the minimum value before removing one occurrence.",
+          "time": "n",
+          "answers": [[3, 2], [], [0], [-3, -2], [4, 2, 3, 4]]
+        }
+      ]
+    },
+    {
+      "concept": "Running results",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "A running variable records the result for the prefix you have already visited.",
+      "java": "Keep the accumulator outside the loop.",
+      "items": [
+        {
+          "title": "List total",
+          "prompt": "Return the sum, or zero for empty input.",
+          "source": "def solve(nums):\n    return sum(nums)",
+          "hint": "sum starts with zero.",
+          "time": "n",
+          "answers": [5, 0, 0, 2, 15, 15],
+          "starter": "def solve(nums):\n    return ____(nums)"
+        },
+        {
+          "title": "Prefix sums",
+          "prompt": "Return a list of the running totals after each item.",
+          "source": "def solve(nums):\n    out = []\n    total = 0\n    for n in nums:\n        total += n\n        out.append(total)\n    return out",
+          "hint": "Append after updating the total.",
+          "time": "n",
+          "answers": [
+            [3, 3, 2, 5],
+            [],
+            [0],
+            [-2, 2],
+            [1, 3, 6, 10, 15],
+            [5, 10, 15]
+          ],
+          "starter": "def solve(nums):\n    out = []\n    total = 0\n    for n in nums:\n        total += n\n        out.add(total)\n    return out"
+        },
+        {
+          "title": "Record breakers",
+          "prompt": "Return the values that exceed every earlier value. Always include the first item if present.",
+          "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if not out or n > out[-1]:\n            out.append(n)\n    return out",
+          "hint": "The most recent record is the maximum so far. Check for an empty result first.",
+          "time": "n",
+          "answers": [[3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]]
+        }
+      ]
+    }
+  ]
+}

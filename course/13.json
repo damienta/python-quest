@@ -1,0 +1,198 @@
+{
+  "stage": 13,
+  "name": "Linked lists",
+  "groups": [
+    {
+      "concept": "Walking nodes",
+      "params": "head",
+      "cases": [
+        [[1, 2, 3, 4]],
+        [[]],
+        [[5]],
+        [[4, 2, 4]],
+        [[3, 0, 1, 2, 3]],
+        [[1, 1, 2, 2]]
+      ],
+      "tip": "Input lists become Node objects with val and next. An empty list becomes None.",
+      "java": "Use node.next as in Java. None replaces null.",
+      "items": [
+        {
+          "title": "Head value",
+          "prompt": "Return the first value, or None.",
+          "source": "def solve(head):\n    return head.val if head else None",
+          "hint": "Check for an empty chain first.",
+          "time": "1",
+          "answers": [1, null, 5, 4, 3, 1]
+        },
+        {
+          "title": "Chain length",
+          "prompt": "Count the nodes.",
+          "source": "def solve(head):\n    n=0\n    while head:\n        n+=1\n        head=head.next\n    return n",
+          "hint": "Advance exactly once per node.",
+          "time": "n",
+          "answers": [4, 0, 1, 3, 5, 4]
+        },
+        {
+          "title": "Last node value",
+          "prompt": "Return the last value, or None.",
+          "source": "def solve(head):\n    if not head: return None\n    while head.next: head=head.next\n    return head.val",
+          "hint": "Stop one step before the pointer becomes None.",
+          "time": "n",
+          "answers": [4, null, 5, 4, 3, 2]
+        }
+      ],
+      "returnsChain": false
+    },
+    {
+      "concept": "Fast and slow",
+      "params": "head",
+      "cases": [
+        [[1, 2, 3, 4]],
+        [[]],
+        [[5]],
+        [[4, 2, 4]],
+        [[3, 0, 1, 2, 3]],
+        [[1, 1, 2, 2]]
+      ],
+      "tip": "Move two node references at different speeds. Guard every next access.",
+      "java": "Use identity checks with is for nodes.",
+      "items": [
+        {
+          "title": "Every other node",
+          "prompt": "Return a Python list of values at even indices.",
+          "source": "def solve(head):\n    out=[]\n    while head:\n        out.append(head.val)\n        head=head.next.next if head.next else None\n    return out",
+          "hint": "Jump by two when a second node exists.",
+          "time": "n",
+          "answers": [[1, 3], [], [5], [4, 4], [3, 1, 3], [1, 2]]
+        },
+        {
+          "title": "Middle node",
+          "prompt": "Return the middle value or None. Choose the second middle for even length.",
+          "source": "def solve(head):\n    slow=fast=head\n    while fast and fast.next:\n        slow=slow.next\n        fast=fast.next.next\n    return slow.val if slow else None",
+          "hint": "The slower pointer reaches halfway as the faster one finishes.",
+          "time": "n",
+          "answers": [3, null, 5, 2, 1, 2]
+        },
+        {
+          "title": "Penultimate node",
+          "prompt": "Return the second-last value or None.",
+          "source": "def solve(head):\n    if not head or not head.next: return None\n    fast=head.next\n    while fast.next:\n        head=head.next\n        fast=fast.next\n    return head.val",
+          "hint": "Maintain a one-node lead.",
+          "time": "n",
+          "answers": [3, null, null, 2, 2, 2]
+        }
+      ],
+      "returnsChain": false
+    },
+    {
+      "concept": "Relinking",
+      "params": "head",
+      "cases": [
+        [[1, 2, 3, 4]],
+        [[]],
+        [[5]],
+        [[4, 2, 4]],
+        [[3, 0, 1, 2, 3]],
+        [[1, 1, 2, 2]]
+      ],
+      "tip": "Return a node chain, displayed as a list. Node(value, next_node) creates a node.",
+      "java": "Save the next reference before overwriting it.",
+      "items": [
+        {
+          "title": "Prepend zero",
+          "prompt": "Return the head of the chain with a new zero in front.",
+          "source": "def solve(head):\n    return Node(0,head)",
+          "hint": "Point the new node at the old head.",
+          "time": "1",
+          "answers": [
+            [0, 1, 2, 3, 4],
+            [0],
+            [0, 5],
+            [0, 4, 2, 4],
+            [0, 3, 0, 1, 2, 3],
+            [0, 1, 1, 2, 2]
+          ]
+        },
+        {
+          "title": "Delete first",
+          "prompt": "Return the chain without its first node. Empty stays empty.",
+          "source": "def solve(head):\n    return head.next if head else None",
+          "hint": "Return the next reference.",
+          "time": "1",
+          "answers": [[2, 3, 4], [], [], [2, 4], [0, 1, 2, 3], [1, 2, 2]]
+        },
+        {
+          "title": "Reverse nodes",
+          "prompt": "Reverse the chain and return its new head.",
+          "source": "def solve(head):\n    prev=None\n    while head:\n        nxt=head.next\n        head.next=prev\n        prev,head=head,nxt\n    return prev",
+          "hint": "The reversed prefix grows by one while the untouched tail starts at nxt.",
+          "time": "n",
+          "answers": [
+            [4, 3, 2, 1],
+            [],
+            [5],
+            [4, 2, 4],
+            [3, 2, 1, 0, 3],
+            [2, 2, 1, 1]
+          ]
+        }
+      ],
+      "returnsChain": true
+    },
+    {
+      "concept": "Dummy heads",
+      "params": "head",
+      "cases": [
+        [[1, 2, 3, 4]],
+        [[]],
+        [[5]],
+        [[4, 2, 4]],
+        [[3, 0, 1, 2, 3]],
+        [[1, 1, 2, 2]]
+      ],
+      "tip": "Return a node chain. A temporary Node(0, head) can make deleting the first item easier.",
+      "java": "A sentinel gives the first real node a predecessor.",
+      "items": [
+        {
+          "title": "Remove zero nodes",
+          "prompt": "Remove all zero-valued nodes and return the head.",
+          "source": "def solve(head):\n    dummy=cur=Node(0,head)\n    while cur.next:\n        if cur.next.val==0: cur.next=cur.next.next\n        else: cur=cur.next\n    return dummy.next",
+          "hint": "After deleting a node, recheck the new successor.",
+          "time": "n",
+          "answers": [
+            [1, 2, 3, 4],
+            [],
+            [5],
+            [4, 2, 4],
+            [3, 1, 2, 3],
+            [1, 1, 2, 2]
+          ]
+        },
+        {
+          "title": "Compress neighbours",
+          "prompt": "Remove consecutive duplicate nodes retaining one per run. Return the head.",
+          "source": "def solve(head):\n    cur=head\n    while cur and cur.next:\n        if cur.val==cur.next.val: cur.next=cur.next.next\n        else: cur=cur.next\n    return head",
+          "hint": "Compare adjacent nodes before advancing.",
+          "time": "n",
+          "answers": [[1, 2, 3, 4], [], [5], [4, 2, 4], [3, 0, 1, 2, 3], [1, 2]]
+        },
+        {
+          "title": "Swap pairs",
+          "prompt": "Swap each adjacent pair of nodes and return the head. Leave a trailing singleton alone.",
+          "source": "def solve(head):\n    dummy=prev=Node(0,head)\n    while prev.next and prev.next.next:\n        a=prev.next\n        b=a.next\n        a.next=b.next\n        b.next=a\n        prev.next=b\n        prev=a\n    return dummy.next",
+          "hint": "Rewire predecessor, first and second node. The first becomes the next predecessor.",
+          "time": "n",
+          "answers": [
+            [2, 1, 4, 3],
+            [],
+            [5],
+            [2, 4, 4],
+            [0, 3, 2, 1, 3],
+            [1, 1, 2, 2]
+          ]
+        }
+      ],
+      "returnsChain": true
+    }
+  ]
+}

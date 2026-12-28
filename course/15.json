@@ -1,0 +1,158 @@
+{
+  "stage": 15,
+  "name": "Dynamic programming",
+  "groups": [
+    {
+      "concept": "Recurrences",
+      "params": "n",
+      "cases": [[4], [0], [1], [7], [10], [2]],
+      "tip": "Define the answer for small inputs before writing the transition for larger ones.",
+      "java": "Keep only the previous states you actually use.",
+      "items": [
+        {
+          "title": "Fibonacci",
+          "prompt": "Return Fibonacci number n with F0=0 and F1=1.",
+          "source": "def solve(n):\n    a,b=0,1\n    for _ in range(n): a,b=b,a+b\n    return a",
+          "hint": "Update both numbers simultaneously.",
+          "time": "n",
+          "answers": [3, 0, 1, 13, 55, 1]
+        },
+        {
+          "title": "Climb steps",
+          "prompt": "Count ordered ways to climb n steps taking 1 or 2 at a time. Zero has one way.",
+          "source": "def solve(n):\n    a,b=1,1\n    for _ in range(n): a,b=b,a+b\n    return a",
+          "hint": "The last move came from one or two steps below.",
+          "time": "n",
+          "answers": [5, 1, 1, 21, 89, 2]
+        },
+        {
+          "title": "Three jump sizes",
+          "prompt": "Count ordered ways to reach n using jumps of 1, 2 or 3. Count the empty route.",
+          "source": "def solve(n):\n    dp=[1]+[0]*n\n    for i in range(1,n+1):\n        dp[i]=sum(dp[max(0,i-3):i])\n    return dp[n]",
+          "hint": "Sum the previous three reachable totals.",
+          "time": "n",
+          "answers": [7, 1, 1, 44, 274, 2]
+        }
+      ]
+    },
+    {
+      "concept": "Optimal prefixes",
+      "params": "nums",
+      "cases": [
+        [[3, 0, -1, 3]],
+        [[]],
+        [[0]],
+        [[-2, 4]],
+        [[1, 2, 3, 4, 5]],
+        [[5, 5, 5]]
+      ],
+      "tip": "Keep the best possible score for each processed prefix.",
+      "java": "A rolling pair of states can replace a full array.",
+      "items": [
+        {
+          "title": "Best single trade",
+          "prompt": "Return maximum profit buying once and selling later. You can skip trading.",
+          "source": "def solve(nums):\n    low=float(\"inf\")\n    best=0\n    for n in nums:\n        low=min(low,n)\n        best=max(best,n-low)\n    return best",
+          "hint": "Store the cheapest earlier price.",
+          "time": "n",
+          "answers": [4, 0, 0, 6, 4, 0]
+        },
+        {
+          "title": "Best segment",
+          "prompt": "Return the maximum contiguous sum. The empty segment is allowed.",
+          "source": "def solve(nums):\n    best=tail=0\n    for n in nums:\n        tail=max(0,tail+n)\n        best=max(best,tail)\n    return best",
+          "hint": "Drop a negative prefix because it hurts future sums.",
+          "time": "n",
+          "answers": [5, 0, 0, 4, 15, 15]
+        },
+        {
+          "title": "Non-adjacent loot",
+          "prompt": "Return maximum sum of nonadjacent positions. Taking nothing is allowed.",
+          "source": "def solve(nums):\n    a=b=0\n    for x in nums: a,b=b,max(b,a+x)\n    return b",
+          "hint": "Choose between skipping this item and adding it to the result two positions back.",
+          "time": "n",
+          "answers": [6, 0, 0, 4, 9, 10]
+        }
+      ]
+    },
+    {
+      "concept": "Coin totals",
+      "params": "coins, amount",
+      "cases": [
+        [[1, 2, 5], 5],
+        [[2], 3],
+        [[], 0],
+        [[2, 3], 7],
+        [[1, 3, 4], 6]
+      ],
+      "tip": "Use unlimited copies of distinct positive denominations. Let n count coins and m be the target amount.",
+      "java": "A list of length m+1 includes the zero state.",
+      "items": [
+        {
+          "title": "Possible total",
+          "prompt": "Can the target amount be made exactly?",
+          "source": "def solve(coins, amount):\n    dp=[True]+[False]*amount\n    for c in coins:\n        for i in range(c,amount+1):\n            dp[i]=dp[i] or dp[i-c]\n    return dp[-1]",
+          "hint": "A reachable smaller amount can be extended with a coin.",
+          "time": "n m",
+          "answers": [true, false, true, true, true]
+        },
+        {
+          "title": "Fewest coins",
+          "prompt": "Return the minimum number of coins for the amount or -1.",
+          "source": "def solve(coins, amount):\n    dp=[0]+[amount+1]*amount\n    for c in coins:\n        for i in range(c,amount+1):\n            dp[i]=min(dp[i],1+dp[i-c])\n    return dp[-1] if dp[-1]<=amount else -1",
+          "hint": "Use an unreachable initial cost larger than any valid answer.",
+          "time": "n m",
+          "answers": [1, -1, 0, 3, 2]
+        },
+        {
+          "title": "Change combinations",
+          "prompt": "Count distinct ways to make amount, ignoring order. Empty gives one way for zero.",
+          "source": "def solve(coins, amount):\n    dp=[1]+[0]*amount\n    for c in coins:\n        for i in range(c,amount+1):\n            dp[i]+=dp[i-c]\n    return dp[-1]",
+          "hint": "Iterate denominations outside amounts so orderings are counted just once.",
+          "time": "n m",
+          "answers": [4, 0, 1, 1, 4]
+        }
+      ]
+    },
+    {
+      "concept": "String alignment",
+      "params": "a, b",
+      "cases": [
+        ["abcde", "ace"],
+        ["", ""],
+        ["a", ""],
+        ["kitten", "sitting"],
+        ["ab", "ba"],
+        ["abc", "abc"]
+      ],
+      "tip": "A grid cell represents answers for prefixes of lengths i and j. Let n and m be the input lengths.",
+      "java": "Create a separate list for every row to avoid shared mutable rows.",
+      "items": [
+        {
+          "title": "Subsequence test",
+          "prompt": "Can deleting characters from a yield b without reordering?",
+          "source": "def solve(a, b):\n    j=0\n    for c in a:\n        if j<len(b) and c==b[j]: j+=1\n    return j==len(b)",
+          "hint": "Greedily match the next needed character.",
+          "time": "n",
+          "answers": [true, true, true, false, false, true]
+        },
+        {
+          "title": "Common subsequence",
+          "prompt": "Find the longest common subsequence length. Gaps are allowed.",
+          "source": "def solve(a, b):\n    row=[0]*(len(b)+1)\n    for x in a:\n        prev=row\n        row=[0]\n        for j,y in enumerate(b):\n            row.append(prev[j]+1 if x==y else max(row[-1],prev[j+1]))\n    return row[-1]",
+          "hint": "A match extends the diagonal. Otherwise skip one character on either side.",
+          "time": "n m",
+          "answers": [3, 0, 0, 4, 1, 3]
+        },
+        {
+          "title": "Edit distance",
+          "prompt": "Find the fewest single-character insertions, deletions or substitutions transforming a into b.",
+          "source": "def solve(a, b):\n    row=list(range(len(b)+1))\n    for i,x in enumerate(a):\n        prev=row\n        row=[i+1]\n        for j,y in enumerate(b):\n            row.append(min(row[-1]+1,prev[j+1]+1,prev[j]+(x!=y)))\n    return row[-1]",
+          "hint": "Initialise empty-prefix costs. Choose the cheapest left, upper or diagonal transition.",
+          "time": "n m",
+          "answers": [2, 0, 1, 3, 2, 0]
+        }
+      ]
+    }
+  ]
+}

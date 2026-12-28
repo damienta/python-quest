@@ -1,0 +1,423 @@
+{
+  "stage": 1,
+  "name": "Functions & loops",
+  "groups": [
+    {
+      "concept": "Function returns",
+      "params": "n",
+      "cases": [[4], [-3], [0], [1], [13]],
+      "tip": "A function sends a value back with return. Indent its body four spaces.",
+      "java": "Use def solve(n): instead of int solve(int n) { ... }.",
+      "items": [
+        {
+          "title": "Double it",
+          "prompt": "Return twice the integer n.",
+          "source": "def solve(n):\n    return n * 2",
+          "hint": "Multiply the argument by two. Printing it would leave the caller with None.",
+          "time": "1",
+          "answers": [8, -6, 0, 2, 26],
+          "starter": "def solve(n):\n    return n ____ 2"
+        },
+        {
+          "title": "Next integer",
+          "prompt": "Return the next integer after n.",
+          "source": "def solve(n):\n    return n + 1",
+          "hint": "Add one even when the number is negative.",
+          "time": "1",
+          "answers": [5, -2, 1, 2, 14],
+          "starter": "def solve(n):\n    return n - 1"
+        },
+        {
+          "title": "Square a number",
+          "prompt": "Return n squared.",
+          "source": "def solve(n):\n    return n ** 2",
+          "hint": "Use ** for powers. The ^ operator means bitwise XOR.",
+          "time": "1",
+          "answers": [16, 9, 0, 1, 169]
+        }
+      ]
+    },
+    {
+      "concept": "Arithmetic",
+      "params": "a, b",
+      "cases": [
+        [7, 3],
+        [12, 4],
+        [0, 5],
+        [1, 9],
+        [23, 2]
+      ],
+      "tip": "For non-negative integers and positive b, // counts whole groups and % gives the leftover.",
+      "java": "Python / always produces a float. Use // for a whole quotient.",
+      "items": [
+        {
+          "title": "Full boxes",
+          "prompt": "Pack a items in boxes of size b. Return the number of full boxes.",
+          "source": "def solve(a, b):\n    return a // b",
+          "hint": "Discard the fractional box using floor division.",
+          "time": "1",
+          "answers": [2, 3, 0, 0, 11],
+          "starter": "def solve(a, b):\n    return a ____ b"
+        },
+        {
+          "title": "Loose items",
+          "prompt": "Return the items left after filling boxes of size b from a items.",
+          "source": "def solve(a, b):\n    return a % b",
+          "hint": "The remainder after division is the loose count.",
+          "time": "1",
+          "answers": [1, 0, 0, 1, 1],
+          "starter": "def solve(a, b):\n    return a // b"
+        },
+        {
+          "title": "Boxes required",
+          "prompt": "How many boxes of size b hold all a items, including a partial box?",
+          "source": "def solve(a, b):\n    return (a + b - 1) // b",
+          "hint": "Adding b minus one before dividing rounds up without using floats.",
+          "time": "1",
+          "answers": [3, 3, 0, 1, 12]
+        }
+      ]
+    },
+    {
+      "concept": "Comparisons",
+      "params": "n",
+      "cases": [[0], [-2], [1], [2], [10], [11]],
+      "tip": "A comparison produces True or False directly. Chain comparisons to describe an interval.",
+      "java": "Use and, or and not for boolean operations.",
+      "items": [
+        {
+          "title": "Even check",
+          "prompt": "Return whether n is even.",
+          "source": "def solve(n):\n    return n % 2 == 0",
+          "hint": "An even number has remainder zero after division by two.",
+          "time": "1",
+          "answers": [true, true, false, true, true, false],
+          "starter": "def solve(n):\n    return n ____ 2 == 0"
+        },
+        {
+          "title": "Positive check",
+          "prompt": "Return True only for strictly positive n.",
+          "source": "def solve(n):\n    return n > 0",
+          "hint": "Zero is the boundary and must be excluded.",
+          "time": "1",
+          "answers": [false, false, true, true, true, true],
+          "starter": "def solve(n):\n    return n >= 0"
+        },
+        {
+          "title": "In range",
+          "prompt": "Return whether n is between 1 and 10 inclusive.",
+          "source": "def solve(n):\n    return 1 <= n <= 10",
+          "hint": "Join the lower and upper limits around n.",
+          "time": "1",
+          "answers": [false, false, true, true, true, false]
+        }
+      ]
+    },
+    {
+      "concept": "Branching",
+      "params": "n",
+      "cases": [[-5], [0], [8], [11], [10]],
+      "tip": "Use if and elif with colons. A return ends execution immediately.",
+      "java": "Python uses elif for else if. No parentheses are needed around conditions.",
+      "items": [
+        {
+          "title": "Magnitude",
+          "prompt": "Return the distance from n to zero.",
+          "source": "def solve(n):\n    return -n if n < 0 else n",
+          "hint": "Negate only negative inputs.",
+          "time": "1",
+          "answers": [5, 0, 8, 11, 10],
+          "starter": "def solve(n):\n    return -n if n < ____ else n"
+        },
+        {
+          "title": "Cap a score",
+          "prompt": "Return n capped at a maximum of 10. Preserve negative scores.",
+          "source": "def solve(n):\n    return 10 if n > 10 else n",
+          "hint": "Select the cap only when the input exceeds it.",
+          "time": "1",
+          "answers": [-5, 0, 8, 10, 10],
+          "starter": "def solve(n):\n    print(10 if n > 10 else n)"
+        },
+        {
+          "title": "Sign label",
+          "prompt": "Return the string negative, zero or positive as appropriate.",
+          "source": "def solve(n):\n    if n < 0:\n        return \"negative\"\n    if n == 0:\n        return \"zero\"\n    return \"positive\"",
+          "hint": "Handle the two special branches first. Only positive inputs remain.",
+          "time": "1",
+          "answers": ["negative", "zero", "positive", "positive", "positive"]
+        }
+      ]
+    },
+    {
+      "concept": "Counting loops",
+      "params": "n",
+      "cases": [[4], [0], [1], [8], [3]],
+      "tip": "range(stop) starts at zero and excludes stop. Supply a start and step to change the sequence.",
+      "java": "range(n) corresponds to for (int i = 0; i < n; i++).",
+      "items": [
+        {
+          "title": "Count up",
+          "prompt": "Return all integers from zero up to but excluding n in a list.",
+          "source": "def solve(n):\n    return list(range(n))",
+          "hint": "Wrap the range in list to collect its values.",
+          "time": "n",
+          "answers": [
+            [0, 1, 2, 3],
+            [],
+            [0],
+            [0, 1, 2, 3, 4, 5, 6, 7],
+            [0, 1, 2]
+          ],
+          "starter": "def solve(n):\n    return ____(range(n))"
+        },
+        {
+          "title": "One to n",
+          "prompt": "Return the integers from 1 through n in order.",
+          "source": "def solve(n):\n    return list(range(1, n + 1))",
+          "hint": "The stop must be one past the final value.",
+          "time": "n",
+          "answers": [
+            [1, 2, 3, 4],
+            [],
+            [1],
+            [1, 2, 3, 4, 5, 6, 7, 8],
+            [1, 2, 3]
+          ],
+          "starter": "def solve(n):\n    return list(range(1, n - 1))"
+        },
+        {
+          "title": "Countdown",
+          "prompt": "Return n down to 1, excluding zero.",
+          "source": "def solve(n):\n    return list(range(n, 0, -1))",
+          "hint": "A negative step counts down until reaching the exclusive stop.",
+          "time": "n",
+          "answers": [
+            [4, 3, 2, 1],
+            [],
+            [1],
+            [8, 7, 6, 5, 4, 3, 2, 1],
+            [3, 2, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Accumulators",
+      "params": "n",
+      "cases": [[4], [1], [0], [6], [9]],
+      "tip": "Set a running total before the loop and update it once per item. Return after the loop.",
+      "java": "Use += 1 in place of ++.",
+      "items": [
+        {
+          "title": "Sum below",
+          "prompt": "Return the sum of integers from 0 up to but excluding n.",
+          "source": "def solve(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total",
+          "hint": "Each iteration contributes its current index.",
+          "time": "n",
+          "answers": [6, 0, 0, 15, 36],
+          "starter": "def solve(n):\n    total = ____\n    for i in range(n):\n        total += i\n    return total"
+        },
+        {
+          "title": "Sum through n",
+          "prompt": "Return the sum of integers from 1 through n.",
+          "source": "def solve(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total",
+          "hint": "Include n by moving the stop one place.",
+          "time": "n",
+          "answers": [10, 1, 0, 21, 45],
+          "starter": "def solve(n):\n    total = 0\n    for i in range(1, n - 1):\n        total += i\n    return total"
+        },
+        {
+          "title": "Factorial",
+          "prompt": "Multiply the integers from 1 through n. For zero return 1.",
+          "source": "def solve(n):\n    product = 1\n    for i in range(1, n + 1):\n        product *= i\n    return product",
+          "hint": "The starting value for a product must leave the first factor unchanged.",
+          "time": "n",
+          "answers": [24, 1, 1, 720, 362880]
+        }
+      ]
+    },
+    {
+      "concept": "Loop conditions",
+      "params": "n",
+      "cases": [[0], [1], [12], [100], [735]],
+      "tip": "A while loop rechecks its condition each time. Update the value that controls it.",
+      "java": "Integer division and remainder can peel off decimal digits.",
+      "items": [
+        {
+          "title": "Last digit",
+          "prompt": "Return the last digit of a non-negative number.",
+          "source": "def solve(n):\n    return n % 10",
+          "hint": "Divide by the decimal base and keep the remainder.",
+          "time": "1",
+          "answers": [0, 1, 2, 0, 5],
+          "starter": "def solve(n):\n    return n ____ 10"
+        },
+        {
+          "title": "Drop a digit",
+          "prompt": "Return the number after removing its last digit. Single digits become zero.",
+          "source": "def solve(n):\n    return n // 10",
+          "hint": "Keep only complete groups of ten.",
+          "time": "1",
+          "answers": [0, 0, 1, 10, 73],
+          "starter": "def solve(n):\n    return n % 10"
+        },
+        {
+          "title": "Digit total",
+          "prompt": "Return the sum of all decimal digits in non-negative n.",
+          "source": "def solve(n):\n    total = 0\n    while n:\n        total += n % 10\n        n //= 10\n    return total",
+          "hint": "Repeatedly collect the last digit and shorten the number. Zero needs no iterations.",
+          "time": "log(n+1)",
+          "answers": [0, 1, 3, 1, 15]
+        }
+      ]
+    },
+    {
+      "concept": "Multiple arguments",
+      "params": "a, b",
+      "cases": [
+        [2, 5],
+        [4, 4],
+        [-1, 3],
+        [9, 0],
+        [-5, -7]
+      ],
+      "tip": "Function parameters are local names. Compare them or pass them to built-ins like min and max.",
+      "java": "Use max(a, b) directly in place of Math.max(a, b).",
+      "items": [
+        {
+          "title": "Larger value",
+          "prompt": "Return the larger value, or either if equal.",
+          "source": "def solve(a, b):\n    return max(a, b)",
+          "hint": "max selects the largest argument.",
+          "time": "1",
+          "answers": [5, 4, 3, 9, -5],
+          "starter": "def solve(a, b):\n    return ____(a, b)"
+        },
+        {
+          "title": "Distance",
+          "prompt": "Return the non-negative distance between a and b.",
+          "source": "def solve(a, b):\n    return abs(a - b)",
+          "hint": "Take the absolute value of their difference.",
+          "time": "1",
+          "answers": [3, 0, 4, 9, 2],
+          "starter": "def solve(a, b):\n    return abs(a + b)"
+        },
+        {
+          "title": "Between zero and b",
+          "prompt": "Return whether a is between zero and b inclusive, even when b is negative.",
+          "source": "def solve(a, b):\n    return min(0, b) <= a <= max(0, b)",
+          "hint": "Work out which endpoint is smaller before comparing.",
+          "time": "1",
+          "answers": [true, true, false, false, true]
+        }
+      ]
+    },
+    {
+      "concept": "Combining rules",
+      "params": "n",
+      "cases": [[3], [0], [5], [15], [9], [16], [30]],
+      "tip": "Use a loop to build an answer. Check the most specific condition before the more general ones.",
+      "java": "Python appends to a list with result.append(value).",
+      "items": [
+        {
+          "title": "Multiple of three",
+          "prompt": "Return whether n is divisible by three.",
+          "source": "def solve(n):\n    return n % 3 == 0",
+          "hint": "Check whether there is a remainder.",
+          "time": "1",
+          "answers": [true, true, false, true, true, false, true],
+          "starter": "def solve(n):\n    return n ____ 3 == 0"
+        },
+        {
+          "title": "Double multiple",
+          "prompt": "Return whether n is divisible by both three and five.",
+          "source": "def solve(n):\n    return n % 3 == 0 and n % 5 == 0",
+          "hint": "Both comparisons must hold at once.",
+          "time": "1",
+          "answers": [false, true, false, true, false, false, true],
+          "starter": "def solve(n):\n    return n // 3 == 0 and n % 5 == 0"
+        },
+        {
+          "title": "Signal sequence",
+          "prompt": "For 1 through n return a list of strings. Use Ping for multiples of 3, Pong for 5, PingPong for both, otherwise the number as text.",
+          "source": "def solve(n):\n    out = []\n    for i in range(1, n + 1):\n        label = \"\"\n        if i % 3 == 0:\n            label += \"Ping\"\n        if i % 5 == 0:\n            label += \"Pong\"\n        out.append(label or str(i))\n    return out",
+          "hint": "Build the two parts independently. Use the number only if the label is empty.",
+          "time": "n",
+          "answers": [
+            ["1", "2", "Ping"],
+            [],
+            ["1", "2", "Ping", "4", "Pong"],
+            [
+              "1",
+              "2",
+              "Ping",
+              "4",
+              "Pong",
+              "Ping",
+              "7",
+              "8",
+              "Ping",
+              "Pong",
+              "11",
+              "Ping",
+              "13",
+              "14",
+              "PingPong"
+            ],
+            ["1", "2", "Ping", "4", "Pong", "Ping", "7", "8", "Ping"],
+            [
+              "1",
+              "2",
+              "Ping",
+              "4",
+              "Pong",
+              "Ping",
+              "7",
+              "8",
+              "Ping",
+              "Pong",
+              "11",
+              "Ping",
+              "13",
+              "14",
+              "PingPong",
+              "16"
+            ],
+            [
+              "1",
+              "2",
+              "Ping",
+              "4",
+              "Pong",
+              "Ping",
+              "7",
+              "8",
+              "Ping",
+              "Pong",
+              "11",
+              "Ping",
+              "13",
+              "14",
+              "PingPong",
+              "16",
+              "17",
+              "Ping",
+              "19",
+              "Pong",
+              "Ping",
+              "22",
+              "23",
+              "Ping",
+              "Pong",
+              "26",
+              "Ping",
+              "28",
+              "29",
+              "PingPong"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
