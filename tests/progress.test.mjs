@@ -7,6 +7,8 @@ import {
   assist,
   shift,
   schedule,
+  merge,
+  adopt,
 } from "../src/progress.ts";
 const q = { id: "1", skill: "loops", stage: 1, xp: 10 },
   other = { ...q, id: "2" },
@@ -54,4 +56,45 @@ test("only an independent assessment skips a stage", () => {
     ).queue[0],
     q,
   );
+});
+
+test("merging keeps work from both devices without repeating it", () => {
+  const base = pass(blank());
+  const mine = { ...pass(base, other), drafts: { a: "mine" } };
+  const theirs = {
+    ...pass(base, { ...q, id: "3" }),
+    drafts: { a: "theirs", b: "theirs" },
+  };
+  const both = merge(base, mine, theirs);
+  assert.deepEqual(
+    both.history.map((a) => a.id),
+    ["1", "3", "2"],
+  );
+  assert.deepEqual(both.drafts, { a: "mine", b: "theirs" });
+  // The save landed but its reply was lost.
+  assert.equal(merge(base, mine, structuredClone(mine)).history.length, 2);
+  assert.equal(merge(base, base, theirs), theirs);
+});
+test("merging respects cleared drafts, used hints and imported backups", () => {
+  const base = { ...pass(blank()), drafts: { a: "x", b: "y" }, help: ["1"] };
+  const mine = { ...base, drafts: { b: "y" }, help: ["2"] };
+  const theirs = { ...base, help: ["1", "3"] };
+  const both = merge(base, mine, theirs);
+  assert.deepEqual(both.drafts, { b: "y" });
+  assert.deepEqual(both.help, ["3", "2"]);
+  const imported = pass(blank(), other);
+  assert.equal(merge(base, imported, theirs), imported);
+});
+test("older browser progress is added without replacing the account", () => {
+  const account = { ...pass(blank()), drafts: { a: "account" } };
+  const older = { ...pass(blank(), other), drafts: { a: "old", b: "old" } };
+  const all = adopt(account, older);
+  assert.deepEqual(
+    all.history.map((a) => a.id),
+    ["1", "2"],
+  );
+  assert.deepEqual(all.drafts, { a: "account", b: "old" });
+  assert.equal(all.skills.loops.id, "1");
+  // Still syncs on top of the account copy.
+  assert.equal(merge(account, all, account).history.length, 2);
 });

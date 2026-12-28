@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS progress (
+  email TEXT PRIMARY KEY,
+  data TEXT NOT NULL,
+  rev INTEGER NOT NULL,
+  updated TEXT NOT NULL
+);
