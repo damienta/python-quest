@@ -40,10 +40,10 @@ Cloudflare Access signs people in before the site loads. Its policy lists who ma
 
 The Pages production environment needs a D1 binding named `DB` and these variables. Without all three, the endpoint returns 501 and the app saves in the browser only. Leave them unset for previews so they never touch real progress.
 
-| Name | Value |
-|---|---|
-| `ACCESS_TEAM` | `https://<team>.cloudflareaccess.com` |
-| `ACCESS_AUD` | Application Audience tag of the Access application |
+| Name          | Value                                              |
+| ------------- | -------------------------------------------------- |
+| `ACCESS_TEAM` | `https://<team>.cloudflareaccess.com`              |
+| `ACCESS_AUD`  | Application Audience tag of the Access application |
 
 The browser keeps a copy of each account for lost connections. If another device saved first, `merge` in `src/progress.ts` combines both sets of changes. When both edited the same draft, the device saving last wins.
 
