@@ -23,6 +23,7 @@
           "source": "def solve(s):\n    st=[]\n    for c in s:\n        if c!=\"#\": st.append(c)\n        elif st: st.pop()\n    return \"\".join(st)",
           "hint": "Only pop if the stack is nonempty.",
           "time": "n",
+          "space": "n",
           "answers": ["ac", "", "", "abba", "aabb", "aa", "abbbaccaaa"]
         },
         {
@@ -31,6 +32,7 @@
           "source": "def solve(s):\n    st=[]\n    for c in s:\n        if st and st[-1]==c: st.pop()\n        else: st.append(c)\n    return \"\".join(st)",
           "hint": "Use the top as the previous surviving character.",
           "time": "n",
+          "space": "n",
           "answers": ["ab#c", "", "#a", "", "", "a", "ab"]
         },
         {
@@ -39,6 +41,7 @@
           "source": "def solve(s):\n    st=[]\n    for c in s:\n        st.append(c)\n        if len(st)>=3 and st[-1]==st[-2]==st[-3]:\n            del st[-3:]\n    return \"\".join(st)",
           "hint": "Only the last three characters can form a new triple.",
           "time": "n",
+          "space": "n",
           "answers": ["ab#c", "", "#a##", "abba", "aabb", "a##aa", "aacc"]
         }
       ]
@@ -56,6 +59,7 @@
           "source": "def solve(s):\n    return sum(1 if c in \"([{\" else -1 for c in s)",
           "hint": "Add one per opener and subtract per closer.",
           "time": "n",
+          "space": "1",
           "answers": [0, 0, 0, 0, 2, -1, 0]
         },
         {
@@ -64,6 +68,7 @@
           "source": "def solve(s):\n    d=0\n    for c in s:\n        d+=1 if c in \"([{\" else -1\n        if d<0: return False\n    return d==0",
           "hint": "Reject any prefix with too many closers.",
           "time": "n",
+          "space": "1",
           "answers": [true, true, true, false, false, false, true]
         },
         {
@@ -72,6 +77,7 @@
           "source": "def solve(s):\n    pairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}\n    st=[]\n    for c in s:\n        if c in pairs:\n            if not st or st.pop()!=pairs[c]: return False\n        else: st.append(c)\n    return not st",
           "hint": "Every closer must match the latest unclosed opener.",
           "time": "n",
+          "space": "n",
           "answers": [true, true, false, false, false, false, true]
         }
       ]
@@ -96,6 +102,7 @@
           "source": "def solve(nums):\n    st=[]\n    out=[]\n    for x in nums:\n        while st and st[-1]<=x: st.pop()\n        out.append(st[-1] if st else None)\n        st.append(x)\n    return out",
           "hint": "Pop smaller or equal candidates before reading the top.",
           "time": "n",
+          "space": "n",
           "answers": [
             [null, 3, 0, null],
             [],
@@ -111,6 +118,7 @@
           "source": "def solve(nums):\n    st=[]\n    out=[]\n    for x in reversed(nums):\n        while st and st[-1]<=x: st.pop()\n        out.append(st[-1] if st else None)\n        st.append(x)\n    return out[::-1]",
           "hint": "Scan from the right and reverse the output.",
           "time": "n",
+          "space": "n",
           "answers": [
             [null, 3, 3, null],
             [],
@@ -126,6 +134,7 @@
           "source": "def solve(nums):\n    out=[0]*len(nums)\n    st=[]\n    for i,x in enumerate(nums):\n        while st and nums[st[-1]]<x:\n            j=st.pop()\n            out[j]=i-j\n        st.append(i)\n    return out",
           "hint": "Resolve all cooler waiting indices when a warmer day arrives.",
           "time": "n",
+          "space": "n",
           "answers": [[0, 2, 1, 0], [], [0], [1, 0], [1, 1, 1, 1, 0], [0, 0, 0]]
         }
       ]
@@ -142,6 +151,7 @@
       ],
       "tip": "collections.deque efficiently adds and removes at either end. Assume valid positive window size k.",
       "java": "popleft corresponds to removeFirst.",
+      "context": "The window size k is between 1 and the length of nums.",
       "items": [
         {
           "title": "Rotate queue",
@@ -149,6 +159,7 @@
           "source": "def solve(nums, k):\n    from collections import deque\n    q=deque(nums)\n    q.rotate(-k)\n    return list(q)",
           "hint": "A negative rotation shifts to the left.",
           "time": "n",
+          "space": "n",
           "answers": [[4, 1, 5, 3, 1], [2, 2], [-2, -5, -4], [4, 1, 2, 3], [0]]
         },
         {
@@ -157,6 +168,7 @@
           "source": "def solve(nums, k):\n    from collections import deque\n    q=deque()\n    out=[]\n    for i,x in enumerate(nums):\n        while q and q[0]<=i-k: q.popleft()\n        while q and nums[q[-1]]>=x: q.pop()\n        q.append(i)\n        if i>=k-1: out.append(nums[q[0]])\n    return out",
           "hint": "Maintain increasing candidates and evict outdated front indices.",
           "time": "n",
+          "space": "n",
           "answers": [[1, 1, 1, 1], [2], [-4, -2, -5], [1, 2], [0]]
         },
         {
@@ -165,6 +177,7 @@
           "source": "def solve(nums, k):\n    from collections import deque\n    q=deque()\n    out=[]\n    for i,x in enumerate(nums):\n        while q and q[0]<=i-k: q.popleft()\n        while q and nums[q[-1]]<=x: q.pop()\n        q.append(i)\n        if i>=k-1: out.append(nums[q[0]])\n    return out",
           "hint": "Keep a decreasing deque of possible maxima. Each index leaves once.",
           "time": "n",
+          "space": "n",
           "answers": [[3, 4, 4, 5], [2], [-4, -2, -5], [3, 4], [0]]
         }
       ]

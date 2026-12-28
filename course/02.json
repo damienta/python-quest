@@ -21,6 +21,7 @@
           "source": "def solve(nums):\n    return nums[0]",
           "hint": "The first valid index is zero.",
           "time": "1",
+          "space": "1",
           "answers": [3, 7, 0, -3, 4],
           "starter": "def solve(nums):\n    return nums[____]"
         },
@@ -30,6 +31,7 @@
           "source": "def solve(nums):\n    return nums[-1]",
           "hint": "Count one place backwards from the end.",
           "time": "1",
+          "space": "1",
           "answers": [2, 7, 0, -4, 4],
           "starter": "def solve(nums):\n    return nums[0]"
         },
@@ -39,6 +41,7 @@
           "source": "def solve(nums):\n    return nums[len(nums) // 2]",
           "hint": "Halve the length with integer division to get the index.",
           "time": "1",
+          "space": "1",
           "answers": [1, 7, 0, -2, 2]
         }
       ]
@@ -62,7 +65,8 @@
           "prompt": "Return up to the first two items.",
           "source": "def solve(nums):\n    return nums[:2]",
           "hint": "Omit the start to begin at zero.",
-          "time": "n",
+          "time": "1",
+          "space": "1",
           "answers": [[3, 0], [], [0], [-2, 4], [1, 2], [5, 5]],
           "starter": "def solve(nums):\n    return nums[:____]"
         },
@@ -72,6 +76,7 @@
           "source": "def solve(nums):\n    return nums[1:]",
           "hint": "Start at index one and omit the stop.",
           "time": "n",
+          "space": "n",
           "answers": [[0, -1, 3], [], [], [4], [2, 3, 4, 5], [5, 5]],
           "starter": "def solve(nums):\n    return nums[:1]"
         },
@@ -81,6 +86,7 @@
           "source": "def solve(nums):\n    return nums[1:-1]",
           "hint": "Use a negative stop to exclude the last element.",
           "time": "n",
+          "space": "n",
           "answers": [[0, -1], [], [], [], [2, 3, 4], [5]]
         }
       ]
@@ -105,6 +111,7 @@
           "source": "def solve(nums):\n    return nums[::-1]",
           "hint": "A step of minus one walks backwards.",
           "time": "n",
+          "space": "n",
           "answers": [
             [3, -1, 0, 3],
             [],
@@ -121,6 +128,7 @@
           "source": "def solve(nums):\n    return nums[::2]",
           "hint": "Start at zero and jump by two.",
           "time": "n",
+          "space": "n",
           "answers": [[3, -1], [], [0], [-2], [1, 3, 5], [5, 5]],
           "starter": "def solve(nums):\n    return nums[1::2]"
         },
@@ -130,6 +138,7 @@
           "source": "def solve(nums):\n    return nums[::-2]",
           "hint": "Combine the backward direction with stride two.",
           "time": "n",
+          "space": "n",
           "answers": [[3, 0], [], [0], [4], [5, 3, 1], [5, 5]]
         }
       ]
@@ -152,8 +161,9 @@
           "title": "Add a zero",
           "prompt": "Return the list with a single zero added at the end.",
           "source": "def solve(nums):\n    nums.append(0)\n    return nums",
-          "hint": "append changes the list and returns None.",
-          "time": "n",
+          "hint": "append changes the list and returns None. The constant cost is amortized over many appends.",
+          "time": "1",
+          "space": "1",
           "answers": [
             [3, 0, -1, 3, 0],
             [0],
@@ -168,8 +178,9 @@
           "title": "Add a pair",
           "prompt": "Add 1 then 2 as separate items at the end and return the list.",
           "source": "def solve(nums):\n    nums.extend([1, 2])\n    return nums",
-          "hint": "Extend with two values to avoid a nested list.",
-          "time": "n",
+          "hint": "Extend with two values to avoid a nested list. The constant cost is amortized over many appends.",
+          "time": "1",
+          "space": "1",
           "answers": [
             [3, 0, -1, 3, 1, 2],
             [1, 2],
@@ -186,6 +197,7 @@
           "source": "def solve(nums):\n    return nums + nums[::-1]",
           "hint": "Combine two lists using plus.",
           "time": "n",
+          "space": "n",
           "answers": [
             [3, 0, -1, 3, 3, -1, 0, 3],
             [],
@@ -217,6 +229,7 @@
           "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if n > 0:\n            out.append(n)\n    return out",
           "hint": "Check each number against zero.",
           "time": "n",
+          "space": "n",
           "answers": [[3, 3], [], [], [4], [1, 2, 3, 4, 5], [5, 5, 5]],
           "starter": "def solve(nums):\n    out = []\n    for n in nums:\n        if n > ____:\n            out.append(n)\n    return out"
         },
@@ -226,6 +239,7 @@
           "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if n >= 0:\n            out.append(n)\n    return out",
           "hint": "Make sure your comparison keeps the boundary value.",
           "time": "n",
+          "space": "n",
           "answers": [[3, 0, 3], [], [0], [4], [1, 2, 3, 4, 5], [5, 5, 5]],
           "starter": "def solve(nums):\n    out = []\n    for n in nums:\n        if n > 0:\n            out.append(n)\n    return out"
         },
@@ -235,6 +249,7 @@
           "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if n % 2 == 0:\n            out.append(n)\n    return out",
           "hint": "Test the remainder after division by two.",
           "time": "n",
+          "space": "n",
           "answers": [[0], [], [0], [-2, 4], [2, 4], []]
         }
       ]
@@ -259,6 +274,7 @@
           "source": "def solve(nums, target):\n    return target in nums",
           "hint": "Membership returns a boolean.",
           "time": "n",
+          "space": "1",
           "answers": [true, false, false, true, true, false],
           "starter": "def solve(nums, target):\n    return ____ in nums"
         },
@@ -268,6 +284,7 @@
           "source": "def solve(nums, target):\n    return nums.count(target)",
           "hint": "Use the list method that counts equal elements.",
           "time": "n",
+          "space": "1",
           "answers": [2, 0, 0, 2, 1, 0],
           "starter": "def solve(nums, target):\n    return nums.index(target)"
         },
@@ -277,6 +294,7 @@
           "source": "def solve(nums, target):\n    return nums.index(target) if target in nums else -1",
           "hint": "Check membership before looking up the position.",
           "time": "n",
+          "space": "1",
           "answers": [0, -1, -1, 0, 2, -1]
         }
       ]
@@ -301,6 +319,7 @@
           "source": "def solve(nums):\n    return sorted(nums)",
           "hint": "Pass the entire list to sorted.",
           "time": "n log n",
+          "space": "n",
           "answers": [
             [-1, 0, 3, 3],
             [],
@@ -317,6 +336,7 @@
           "source": "def solve(nums):\n    return sorted(nums, reverse=True)",
           "hint": "Use the reverse keyword on sorted.",
           "time": "n log n",
+          "space": "n",
           "answers": [
             [3, 3, 0, -1],
             [],
@@ -333,6 +353,7 @@
           "source": "def solve(nums):\n    return sorted(nums)[:3]",
           "hint": "Slice the sorted result. Duplicates still count.",
           "time": "n log n",
+          "space": "n",
           "answers": [[-1, 0, 3], [], [0], [-2, 4], [1, 2, 3], [5, 5, 5]]
         }
       ]
@@ -356,6 +377,7 @@
           "source": "def solve(nums):\n    return nums.pop()",
           "hint": "With no argument pop targets the end.",
           "time": "1",
+          "space": "1",
           "answers": [2, 7, 0, -4, 4],
           "starter": "def solve(nums):\n    return nums.____()"
         },
@@ -365,6 +387,7 @@
           "source": "def solve(nums):\n    return nums.pop(0)",
           "hint": "Supply the first index. Later items shift left.",
           "time": "n",
+          "space": "1",
           "answers": [3, 7, 0, -3, 4],
           "starter": "def solve(nums):\n    print(nums.pop(0))"
         },
@@ -374,6 +397,7 @@
           "source": "def solve(nums):\n    nums.remove(min(nums))\n    return nums",
           "hint": "Find the minimum value before removing one occurrence.",
           "time": "n",
+          "space": "1",
           "answers": [[3, 2], [], [0], [-3, -2], [4, 2, 3, 4]]
         }
       ]
@@ -398,6 +422,7 @@
           "source": "def solve(nums):\n    return sum(nums)",
           "hint": "sum starts with zero.",
           "time": "n",
+          "space": "1",
           "answers": [5, 0, 0, 2, 15, 15],
           "starter": "def solve(nums):\n    return ____(nums)"
         },
@@ -407,6 +432,7 @@
           "source": "def solve(nums):\n    out = []\n    total = 0\n    for n in nums:\n        total += n\n        out.append(total)\n    return out",
           "hint": "Append after updating the total.",
           "time": "n",
+          "space": "n",
           "answers": [
             [3, 3, 2, 5],
             [],
@@ -423,6 +449,7 @@
           "source": "def solve(nums):\n    out = []\n    for n in nums:\n        if not out or n > out[-1]:\n            out.append(n)\n    return out",
           "hint": "The most recent record is the maximum so far. Check for an empty result first.",
           "time": "n",
+          "space": "n",
           "answers": [[3], [], [0], [-2, 4], [1, 2, 3, 4, 5], [5]]
         }
       ]

@@ -14,6 +14,7 @@
       ],
       "tip": "A binary tree is stored in a flat list. None marks gaps. Children of i are at 2*i+1 and 2*i+2.",
       "java": "Check bounds before reading a child.",
+      "context": "Use a flat binary tree with root at index 0. Children of i are at 2*i+1 and 2*i+2. None marks an empty position.",
       "items": [
         {
           "title": "Tree size",
@@ -21,6 +22,7 @@
           "source": "def solve(tree):\n    return sum(x is not None for x in tree)",
           "hint": "Use an identity comparison so zero counts.",
           "time": "n",
+          "space": "1",
           "answers": [7, 0, 1, 3, 5]
         },
         {
@@ -29,6 +31,7 @@
           "source": "def solve(tree):\n    def empty(i): return i>=len(tree) or tree[i] is None\n    return sum(not empty(i) and empty(2*i+1) and empty(2*i+2) for i in range(len(tree)))",
           "hint": "Both child positions must be empty.",
           "time": "n",
+          "space": "1",
           "answers": [4, 0, 1, 1, 2]
         },
         {
@@ -37,6 +40,7 @@
           "source": "def solve(tree):\n    def depth(i):\n        if i>=len(tree) or tree[i] is None: return 0\n        return 1+max(depth(2*i+1),depth(2*i+2))\n    return depth(0)",
           "hint": "A node adds one to the greater child depth.",
           "time": "n",
+          "space": "h",
           "answers": [3, 0, 1, 3, 3]
         }
       ]
@@ -53,6 +57,7 @@
       ],
       "tip": "Children of i are at 2*i+1 and 2*i+2. Skip None entries and out-of-range indices.",
       "java": "DFS uses the call stack. BFS uses a queue.",
+      "context": "Children of i are at 2*i+1 and 2*i+2 in the flat tree. None marks an empty position.",
       "items": [
         {
           "title": "Preorder",
@@ -60,6 +65,7 @@
           "source": "def solve(tree):\n    out=[]\n    def walk(i):\n        if i>=len(tree) or tree[i] is None: return\n        out.append(tree[i])\n        walk(i*2+1)\n        walk(i*2+2)\n    walk(0)\n    return out",
           "hint": "Record the value before both recursive calls.",
           "time": "n",
+          "space": "n",
           "answers": [
             [4, 2, 1, 3, 6, 5, 7],
             [],
@@ -74,6 +80,7 @@
           "source": "def solve(tree):\n    out=[]\n    def walk(i):\n        if i>=len(tree) or tree[i] is None: return\n        walk(i*2+1)\n        out.append(tree[i])\n        walk(i*2+2)\n    walk(0)\n    return out",
           "hint": "Record the value between child calls.",
           "time": "n",
+          "space": "n",
           "answers": [
             [1, 2, 3, 4, 5, 6, 7],
             [],
@@ -88,6 +95,7 @@
           "source": "def solve(tree):\n    out=[]\n    for i,v in enumerate(tree):\n        if v is None: continue\n        d=(i+1).bit_length()-1\n        if d==len(out): out.append([])\n        out[d].append(v)\n    return out",
           "hint": "Indices 0, 1 to 2, 3 to 6 form levels. Use the bit length of index plus one.",
           "time": "n",
+          "space": "n",
           "answers": [
             [[4], [2, 6], [1, 3, 5, 7]],
             [],
@@ -110,6 +118,7 @@
       ],
       "tip": "graph[i] contains outgoing neighbours of vertex i. Vertices are numbered from zero. Start at 0.",
       "java": "Mark a node when scheduling it to avoid duplicates.",
+      "context": "Each graph[i] lists outgoing neighbours of vertex i. Start at vertex 0.",
       "items": [
         {
           "title": "Direct neighbours",
@@ -117,6 +126,7 @@
           "source": "def solve(graph):\n    return len(graph[0])",
           "hint": "Measure the first adjacency list.",
           "time": "1",
+          "space": "1",
           "answers": [2, 0, 1, 1, 0]
         },
         {
@@ -125,6 +135,7 @@
           "source": "def solve(graph):\n    seen={0}\n    stack=[0]\n    while stack:\n        for v in graph[stack.pop()]:\n            if v not in seen:\n                seen.add(v)\n                stack.append(v)\n    return len(seen)",
           "hint": "Track visits to stop cycles.",
           "time": "V + E",
+          "space": "V",
           "answers": [4, 1, 2, 3, 1]
         },
         {
@@ -133,6 +144,7 @@
           "source": "def solve(graph):\n    from collections import deque\n    d=[-1]*len(graph)\n    d[0]=0\n    q=deque([0])\n    while q:\n        u=q.popleft()\n        for v in graph[u]:\n            if d[v]==-1:\n                d[v]=d[u]+1\n                q.append(v)\n    return d",
           "hint": "Breadth-first traversal visits each vertex at the earliest possible depth.",
           "time": "V + E",
+          "space": "V",
           "answers": [[0, 1, 1, 2], [0], [0, 1, -1], [0, 1, 2], [0, -1]]
         }
       ]
@@ -149,6 +161,7 @@
       ],
       "tip": "graph[i] lists vertices that must come after i. Count incoming edges to identify available vertices.",
       "java": "A deque can hold vertices with no remaining prerequisites.",
+      "context": "Each graph[i] lists tasks that must come after task i.",
       "items": [
         {
           "title": "Incoming counts",
@@ -156,6 +169,7 @@
           "source": "def solve(graph):\n    d=[0]*len(graph)\n    for row in graph:\n        for v in row: d[v]+=1\n    return d",
           "hint": "Increment the destination for every edge.",
           "time": "V + E",
+          "space": "V",
           "answers": [[0, 1, 1, 2], [0], [1, 1, 0], [1, 1, 1], [1, 0]]
         },
         {
@@ -164,6 +178,7 @@
           "source": "def solve(graph):\n    blocked={v for row in graph for v in row}\n    return [i for i in range(len(graph)) if i not in blocked]",
           "hint": "Collect all destinations then scan all vertices.",
           "time": "V + E",
+          "space": "V",
           "answers": [[0], [0], [2], [], [1]]
         },
         {
@@ -172,6 +187,7 @@
           "source": "def solve(graph):\n    d=[0]*len(graph)\n    for row in graph:\n        for v in row: d[v]+=1\n    ready=[i for i,x in enumerate(d) if x==0]\n    while ready:\n        for v in graph[ready.pop()]:\n            d[v]-=1\n            if d[v]==0: ready.append(v)\n    return any(d)",
           "hint": "Remove available vertices. Remaining incoming edges indicate a cycle.",
           "time": "V + E",
+          "space": "V",
           "answers": [false, false, true, true, false]
         }
       ]

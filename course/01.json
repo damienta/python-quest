@@ -15,6 +15,7 @@
           "source": "def solve(n):\n    return n * 2",
           "hint": "Multiply the argument by two. Printing it would leave the caller with None.",
           "time": "1",
+          "space": "1",
           "answers": [8, -6, 0, 2, 26],
           "starter": "def solve(n):\n    return n ____ 2"
         },
@@ -24,6 +25,7 @@
           "source": "def solve(n):\n    return n + 1",
           "hint": "Add one even when the number is negative.",
           "time": "1",
+          "space": "1",
           "answers": [5, -2, 1, 2, 14],
           "starter": "def solve(n):\n    return n - 1"
         },
@@ -33,6 +35,7 @@
           "source": "def solve(n):\n    return n ** 2",
           "hint": "Use ** for powers. The ^ operator means bitwise XOR.",
           "time": "1",
+          "space": "1",
           "answers": [16, 9, 0, 1, 169]
         }
       ]
@@ -56,6 +59,7 @@
           "source": "def solve(a, b):\n    return a // b",
           "hint": "Discard the fractional box using floor division.",
           "time": "1",
+          "space": "1",
           "answers": [2, 3, 0, 0, 11],
           "starter": "def solve(a, b):\n    return a ____ b"
         },
@@ -65,6 +69,7 @@
           "source": "def solve(a, b):\n    return a % b",
           "hint": "The remainder after division is the loose count.",
           "time": "1",
+          "space": "1",
           "answers": [1, 0, 0, 1, 1],
           "starter": "def solve(a, b):\n    return a // b"
         },
@@ -74,6 +79,7 @@
           "source": "def solve(a, b):\n    return (a + b - 1) // b",
           "hint": "Adding b minus one before dividing rounds up without using floats.",
           "time": "1",
+          "space": "1",
           "answers": [3, 3, 0, 1, 12]
         }
       ]
@@ -91,6 +97,7 @@
           "source": "def solve(n):\n    return n % 2 == 0",
           "hint": "An even number has remainder zero after division by two.",
           "time": "1",
+          "space": "1",
           "answers": [true, true, false, true, true, false],
           "starter": "def solve(n):\n    return n ____ 2 == 0"
         },
@@ -100,6 +107,7 @@
           "source": "def solve(n):\n    return n > 0",
           "hint": "Zero is the boundary and must be excluded.",
           "time": "1",
+          "space": "1",
           "answers": [false, false, true, true, true, true],
           "starter": "def solve(n):\n    return n >= 0"
         },
@@ -109,6 +117,7 @@
           "source": "def solve(n):\n    return 1 <= n <= 10",
           "hint": "Join the lower and upper limits around n.",
           "time": "1",
+          "space": "1",
           "answers": [false, false, true, true, true, false]
         }
       ]
@@ -126,6 +135,7 @@
           "source": "def solve(n):\n    return -n if n < 0 else n",
           "hint": "Negate only negative inputs.",
           "time": "1",
+          "space": "1",
           "answers": [5, 0, 8, 11, 10],
           "starter": "def solve(n):\n    return -n if n < ____ else n"
         },
@@ -135,6 +145,7 @@
           "source": "def solve(n):\n    return 10 if n > 10 else n",
           "hint": "Select the cap only when the input exceeds it.",
           "time": "1",
+          "space": "1",
           "answers": [-5, 0, 8, 10, 10],
           "starter": "def solve(n):\n    print(10 if n > 10 else n)"
         },
@@ -144,6 +155,7 @@
           "source": "def solve(n):\n    if n < 0:\n        return \"negative\"\n    if n == 0:\n        return \"zero\"\n    return \"positive\"",
           "hint": "Handle the two special branches first. Only positive inputs remain.",
           "time": "1",
+          "space": "1",
           "answers": ["negative", "zero", "positive", "positive", "positive"]
         }
       ]
@@ -161,6 +173,7 @@
           "source": "def solve(n):\n    return list(range(n))",
           "hint": "Wrap the range in list to collect its values.",
           "time": "n",
+          "space": "n",
           "answers": [
             [0, 1, 2, 3],
             [],
@@ -176,6 +189,7 @@
           "source": "def solve(n):\n    return list(range(1, n + 1))",
           "hint": "The stop must be one past the final value.",
           "time": "n",
+          "space": "n",
           "answers": [
             [1, 2, 3, 4],
             [],
@@ -191,6 +205,7 @@
           "source": "def solve(n):\n    return list(range(n, 0, -1))",
           "hint": "A negative step counts down until reaching the exclusive stop.",
           "time": "n",
+          "space": "n",
           "answers": [
             [4, 3, 2, 1],
             [],
@@ -214,6 +229,7 @@
           "source": "def solve(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total",
           "hint": "Each iteration contributes its current index.",
           "time": "n",
+          "space": "1",
           "answers": [6, 0, 0, 15, 36],
           "starter": "def solve(n):\n    total = ____\n    for i in range(n):\n        total += i\n    return total"
         },
@@ -223,6 +239,7 @@
           "source": "def solve(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total",
           "hint": "Include n by moving the stop one place.",
           "time": "n",
+          "space": "1",
           "answers": [10, 1, 0, 21, 45],
           "starter": "def solve(n):\n    total = 0\n    for i in range(1, n - 1):\n        total += i\n    return total"
         },
@@ -232,6 +249,7 @@
           "source": "def solve(n):\n    product = 1\n    for i in range(1, n + 1):\n        product *= i\n    return product",
           "hint": "The starting value for a product must leave the first factor unchanged.",
           "time": "n",
+          "space": "1",
           "answers": [24, 1, 1, 720, 362880]
         }
       ]
@@ -249,6 +267,7 @@
           "source": "def solve(n):\n    return n % 10",
           "hint": "Divide by the decimal base and keep the remainder.",
           "time": "1",
+          "space": "1",
           "answers": [0, 1, 2, 0, 5],
           "starter": "def solve(n):\n    return n ____ 10"
         },
@@ -258,6 +277,7 @@
           "source": "def solve(n):\n    return n // 10",
           "hint": "Keep only complete groups of ten.",
           "time": "1",
+          "space": "1",
           "answers": [0, 0, 1, 10, 73],
           "starter": "def solve(n):\n    return n % 10"
         },
@@ -267,6 +287,7 @@
           "source": "def solve(n):\n    total = 0\n    while n:\n        total += n % 10\n        n //= 10\n    return total",
           "hint": "Repeatedly collect the last digit and shorten the number. Zero needs no iterations.",
           "time": "log(n+1)",
+          "space": "1",
           "answers": [0, 1, 3, 1, 15]
         }
       ]
@@ -290,6 +311,7 @@
           "source": "def solve(a, b):\n    return max(a, b)",
           "hint": "max selects the largest argument.",
           "time": "1",
+          "space": "1",
           "answers": [5, 4, 3, 9, -5],
           "starter": "def solve(a, b):\n    return ____(a, b)"
         },
@@ -299,6 +321,7 @@
           "source": "def solve(a, b):\n    return abs(a - b)",
           "hint": "Take the absolute value of their difference.",
           "time": "1",
+          "space": "1",
           "answers": [3, 0, 4, 9, 2],
           "starter": "def solve(a, b):\n    return abs(a + b)"
         },
@@ -308,6 +331,7 @@
           "source": "def solve(a, b):\n    return min(0, b) <= a <= max(0, b)",
           "hint": "Work out which endpoint is smaller before comparing.",
           "time": "1",
+          "space": "1",
           "answers": [true, true, false, false, true]
         }
       ]
@@ -325,6 +349,7 @@
           "source": "def solve(n):\n    return n % 3 == 0",
           "hint": "Check whether there is a remainder.",
           "time": "1",
+          "space": "1",
           "answers": [true, true, false, true, true, false, true],
           "starter": "def solve(n):\n    return n ____ 3 == 0"
         },
@@ -334,6 +359,7 @@
           "source": "def solve(n):\n    return n % 3 == 0 and n % 5 == 0",
           "hint": "Both comparisons must hold at once.",
           "time": "1",
+          "space": "1",
           "answers": [false, true, false, true, false, false, true],
           "starter": "def solve(n):\n    return n // 3 == 0 and n % 5 == 0"
         },
@@ -343,6 +369,7 @@
           "source": "def solve(n):\n    out = []\n    for i in range(1, n + 1):\n        label = \"\"\n        if i % 3 == 0:\n            label += \"Ping\"\n        if i % 5 == 0:\n            label += \"Pong\"\n        out.append(label or str(i))\n    return out",
           "hint": "Build the two parts independently. Use the number only if the label is empty.",
           "time": "n",
+          "space": "n",
           "answers": [
             ["1", "2", "Ping"],
             [],
