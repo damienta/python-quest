@@ -188,3 +188,54 @@ export function schedule(p: Profile, all: Lesson[], day: string) {
   ];
   return { completed, queue, passed, reviews };
 }
+
+const same = (a: unknown, b: unknown) =>
+  JSON.stringify(a) === JSON.stringify(b);
+function mergeKeys<T>(
+  base: Record<string, T>,
+  mine: Record<string, T>,
+  theirs: Record<string, T>,
+) {
+  const out = { ...theirs };
+  for (const key of Object.keys({ ...base, ...mine })) {
+    if (same(base[key], mine[key])) continue;
+    if (key in mine) out[key] = mine[key];
+    else delete out[key];
+  }
+  return out;
+}
+// Reapplies what changed here since the last sync on top of the newer account copy.
+export function merge(base: Profile, mine: Profile, theirs: Profile): Profile {
+  if (mine === base) return theirs;
+  const n = base.history.length;
+  // An imported backup replaces history, so it replaces the account copy too.
+  if (!base.history.every((a, i) => same(a, mine.history[i]))) return mine;
+  // A save can land even when its reply is lost. Skip attempts already there.
+  let from = n;
+  while (
+    from < mine.history.length &&
+    same(mine.history[from], theirs.history[from])
+  )
+    from++;
+  return {
+    ...theirs,
+    drafts: mergeKeys(base.drafts, mine.drafts, theirs.drafts),
+    skills: mergeKeys(base.skills, mine.skills, theirs.skills),
+    help: [
+      ...theirs.help.filter(
+        (id) => mine.help.includes(id) || !base.help.includes(id),
+      ),
+      ...mine.help.filter(
+        (id) => !base.help.includes(id) && !theirs.help.includes(id),
+      ),
+    ],
+    history: [...theirs.history, ...mine.history.slice(from)],
+  };
+}
+// Progress made before signing in. The account wins where both have an entry.
+export function adopt(account: Profile, older: Profile): Profile {
+  return {
+    ...merge(blank(), account, older),
+    history: [...account.history, ...older.history],
+  };
+}
