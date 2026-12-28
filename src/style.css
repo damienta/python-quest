@@ -249,6 +249,28 @@ nav [aria-current] {
 .right svg {
   color: var(--orange);
 }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 13px;
+}
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+.offer p {
+  flex: 1;
+  min-width: 220px;
+  margin: 0;
+}
 .mobile {
   display: none;
 }

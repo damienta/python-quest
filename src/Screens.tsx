@@ -10,6 +10,7 @@ import {
   Gem,
   Trophy,
   Download,
+  LogOut,
   Upload,
   RotateCcw,
   LockKeyhole,
@@ -412,7 +413,7 @@ export function Review({ day, plan }: Props) {
   );
 }
 export function Progress(props: Props) {
-  const { p, info, day, set } = props;
+  const { p, info, day, set, account } = props;
   const [selected, pick] = useState(day);
   const [month, move] = useState(day.slice(0, 7) + "-01");
   const start = date(month);
@@ -534,9 +535,29 @@ export function Progress(props: Props) {
           <Badge key={b[0]} badge={b} />
         ))}
       </div>
+      {account && (
+        <div className="backup">
+          <p>
+            Signed in as <b>{account.email}</b>
+            <br />
+            <small>
+              {account.status === "saved"
+                ? "Saved to your account"
+                : account.status === "saving"
+                  ? "Saving…"
+                  : "Not saved online yet"}
+            </small>
+          </p>
+          <button onClick={account.signOut}>
+            <LogOut size={16} /> Sign out
+          </button>
+        </div>
+      )}
       <div className="backup">
         <p>
-          Saved in this browser. Export your progress before changing devices.
+          {account
+            ? "Your progress follows your account. Export a backup to keep your own copy."
+            : "Saved in this browser. Export your progress before changing devices."}
         </p>
         <button onClick={backup}>
           <Download size={16} /> Export
@@ -552,7 +573,9 @@ export function Progress(props: Props) {
               if (!f) return;
               try {
                 const data = parseBackup(await f.text());
-                if (confirm("Replace your local progress with this backup?")) {
+                if (
+                  confirm("Replace your current progress with this backup?")
+                ) {
                   set(data);
                   tell("Backup imported.");
                 }
